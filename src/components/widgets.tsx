@@ -1,6 +1,6 @@
 // Các khối tương tác: pháo hoa, bao lì xì, sổ cái kế toán, terminal marketing.
 import { useEffect, useRef, useState } from 'react';
-import { TERMINAL_LINES, WISHES } from '../data/content';
+import { FORTUNES, TERMINAL_LINES, type Fortune } from '../data/content';
 import { Icon, TetIcon } from './icons';
 
 interface Particle {
@@ -108,28 +108,103 @@ export function Fireworks({ auto, still }: FireworksProps) {
   );
 }
 
-export function Lixi() {
-  const [wish, setWish] = useState('');
+const ENVELOPE_INDEXES = [0, 1, 2];
 
-  const open = () => {
-    setWish(WISHES[Math.floor(Math.random() * WISHES.length)]);
+/** Mini-game rút quẻ đầu năm: chọn 1 trong 3 bao lì xì, không lưu dữ liệu. */
+export function Lixi() {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [fortune, setFortune] = useState<Fortune | null>(null);
+  const [lastFortuneTitle, setLastFortuneTitle] = useState('');
+  const [totalPoints, setTotalPoints] = useState(0);
+  const [drawCount, setDrawCount] = useState(0);
+
+  const openEnvelope = (index: number) => {
+    if (fortune) return;
+    const pool = FORTUNES.filter((item) => item.title !== lastFortuneTitle);
+    const nextFortune = pool[Math.floor(Math.random() * pool.length)];
+    setSelected(index);
+    setFortune(nextFortune);
+    setLastFortuneTitle(nextFortune.title);
+    setTotalPoints((value) => value + nextFortune.points);
+    setDrawCount((value) => value + 1);
+  };
+
+  const drawAgain = () => {
+    setSelected(null);
+    setFortune(null);
   };
 
   return (
     <div className="glass-panel rounded-3xl p-5 text-center">
-      <button
-        onClick={open}
-        aria-label="Mở bao lì xì nhận lời chúc"
-        className="tet-wiggle-hover inline-block"
-      >
-        <TetIcon name="lixi" className="h-28 w-28 drop-shadow-[0_10px_20px_rgba(0,0,0,.4)]" />
-      </button>
-      <p className="mt-2 font-semibold text-amber-200">Bấm bao lì xì nhận lời chúc nè</p>
-      {wish && (
-        <p className="mx-auto mt-3 flex max-w-md items-center justify-center gap-2 rounded-2xl bg-amber-100 px-4 py-3 font-medium text-red-800">
-          <TetIcon name="dao" className="h-8 w-8" />
-          {wish}
+      <p className="text-lg font-bold text-amber-200">Rút quẻ đầu năm nè Phương</p>
+      <p className="mt-1 text-sm text-white/80">
+        Bấm bao lì xì nhận lời chúc nè — chọn 1 trong 3 bao nhé
+      </p>
+
+      <div className="mx-auto mt-4 grid max-w-md grid-cols-3 gap-2 sm:gap-4">
+        {ENVELOPE_INDEXES.map((index) => {
+          const isSelected = selected === index;
+          const isDimmed = fortune !== null && !isSelected;
+          return (
+            <button
+              key={index}
+              type="button"
+              onClick={() => openEnvelope(index)}
+              disabled={fortune !== null}
+              aria-pressed={isSelected}
+              aria-label={`Mở bao lì xì ${index + 1} nhận lời chúc`}
+              className={`flex min-h-[112px] flex-col items-center justify-center rounded-3xl border px-2 py-3 transition motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 ${
+                isSelected
+                  ? 'border-amber-300 bg-amber-300/20 ring-2 ring-amber-300/70'
+                  : 'border-white/10 bg-white/5'
+              } ${isDimmed ? 'opacity-45' : ''} ${
+                fortune ? 'cursor-default' : 'motion-safe:hover:-translate-y-1'
+              }`}
+            >
+              <TetIcon
+                name="lixi"
+                className="h-20 w-20 drop-shadow-[0_10px_20px_rgba(0,0,0,.4)] sm:h-24 sm:w-24"
+              />
+              <span className="mt-1 text-sm font-semibold text-amber-100">
+                Bao {index + 1}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div aria-live="polite">
+        {fortune && (
+          <div className="mx-auto mt-4 max-w-md rounded-3xl bg-amber-100 px-4 py-4 text-red-800 shadow-lg">
+            <div className="flex justify-center">
+              <TetIcon name={fortune.sticker} className="h-16 w-16" />
+            </div>
+            <p className="mt-1 text-lg font-extrabold">{fortune.title}</p>
+            <p className="mt-1 font-medium">{fortune.wish}</p>
+            <p className="mt-3">
+              <span className="inline-block rounded-full bg-red-700 px-3 py-1 text-sm font-bold text-amber-100">
+                +{fortune.points} điểm may mắn
+              </span>
+            </p>
+            <p className="mt-2 text-sm font-medium text-red-700">{fortune.ledger}</p>
+          </div>
+        )}
+      </div>
+
+      {drawCount > 0 && (
+        <p className="mt-3 text-sm font-semibold text-amber-200">
+          Tổng may mắn phiên này: {totalPoints} điểm · {drawCount} lượt rút
         </p>
+      )}
+
+      {fortune && (
+        <button
+          type="button"
+          onClick={drawAgain}
+          className="mt-3 min-h-[44px] rounded-full bg-amber-400 px-5 py-2 font-bold text-red-900 transition motion-reduce:transition-none motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70"
+        >
+          Rút quẻ nữa
+        </button>
       )}
     </div>
   );

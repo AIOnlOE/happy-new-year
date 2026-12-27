@@ -63,6 +63,74 @@ export const WISHES: string[] = [
   'Một năm mới xinh hơn filter, vui hơn story, giàu hơn ví sau Tết',
 ];
 
+export interface Fortune {
+  title: string;
+  wish: string;
+  points: number;
+  ledger: string;
+  sticker: string;
+}
+
+/** Quẻ rút lì xì đầu năm: lời chúc Tết, điểm may mắn và một dòng ghi sổ nhẹ. */
+export const FORTUNES: Fortune[] = [
+  {
+    title: 'Quẻ Hoa Đào',
+    wish: 'Năm mới của Phương nở rộ như hoa đào, đi đâu cũng có người thương và chuyện vui tìm tới.',
+    points: 88,
+    ledger: 'Ghi có: 88 điểm may mắn, kết chuyển thẳng vào tim',
+    sticker: 'dao',
+  },
+  {
+    title: 'Quẻ Bánh Chưng',
+    wish: 'Chúc Phương ăn Tết thật ngon, ngủ thật sâu, nhận lì xì mỏi tay mà vẫn xinh tươi.',
+    points: 79,
+    ledger: 'Ghi có: bánh ngon và giấc ngủ đủ, ghi nợ: deadline tự né ra',
+    sticker: 'banh',
+  },
+  {
+    title: 'Quẻ Cam Ngọt',
+    wish: 'Một năm ngọt lành đang chờ Phương: học nhẹ đầu, thi nhẹ vía, cười nhiều hơn năm cũ.',
+    points: 92,
+    ledger: 'Ghi có: 92 điểm ngọt ngào, cân đối không cần điều chỉnh',
+    sticker: 'cam',
+  },
+  {
+    title: 'Quẻ Lộc Thơm',
+    wish: 'Lộc đầu năm gõ cửa nhà Phương, mang theo tiền vào như nước và tin vui nối tiếp nhau.',
+    points: 86,
+    ledger: 'Ghi có: lộc thơm nguyên năm, tồn quỹ niềm vui tăng đều',
+    sticker: 'dua',
+  },
+  {
+    title: 'Quẻ Lân May',
+    wish: 'Tiếng trống lân mở đường cho Phương: việc khó tự nhẹ đi, người tốt tự tìm tới.',
+    points: 96,
+    ledger: 'Ghi có: 96 điểm may mắn, sổ cái hôm nay dư niềm vui',
+    sticker: 'lan',
+  },
+  {
+    title: 'Quẻ Pháo Hoa',
+    wish: 'Năm mới của Phương sáng như pháo hoa giao thừa, chụp tấm nào cũng xinh, đăng story nào cũng cháy.',
+    points: 90,
+    ledger: 'Ghi có: reach niềm vui 100%, CTR nụ cười cực cao',
+    sticker: 'phaohoa',
+  },
+  {
+    title: 'Quẻ Pháo Hồng',
+    wish: 'Chúc Phương xua hết buồn vu vơ, giữ lại toàn điều đỏ thắm và những cái ôm thật ấm.',
+    points: 84,
+    ledger: 'Ghi nợ: buồn vu vơ, kết chuyển sang thùng rác không thương tiếc',
+    sticker: 'phao',
+  },
+  {
+    title: 'Quẻ Lì Xì Đỏ',
+    wish: 'Quẻ đẹp nhất thuộc về Phương: tiền vào đầy ví, điểm số đầy sổ, hạnh phúc đầy tim.',
+    points: 99,
+    ledger: 'Ghi có: 99 điểm may mắn, chốt sổ năm mới bằng hai chữ DƯ VUI',
+    sticker: 'lixi',
+  },
+];
+
 export const CHIBI_LINES: string[] = [
   'Tết tới rồi Phương ơi!',
   'Lì xì đi nào, chibi chờ nè!',
@@ -72,6 +140,8 @@ export const CHIBI_LINES: string[] = [
   'Năm mới xinh xỉu luôn á',
   'Đi hái lộc đầu năm thôi',
   'Ôm cái nào',
+  'Chọn một bao lì xì đi Phương!',
+  'Quẻ này ghi sổ luôn nè!',
 ];
 
 export const TERMINAL_LINES: string[] = [
