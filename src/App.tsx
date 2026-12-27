@@ -81,6 +81,27 @@ const ICON_PATHS: Record<string, string[]> = {
  mail: ['M3 6h18v12H3z','M3 7l9 6 9-6'],
  music: ['M9 18V6l10-2v11'],
  pause: ['M8.5 5v14M15.5 5v14'],
+const TARGET = Date.UTC(2026, 11, 31, 17, 0, 0);
+const DEMO = new URLSearchParams(location.search).get('demo') === 'true';
+const PHOTOS = [
+ { src: '/assets/photos/1792333692754_2079411400958404155_6695953289154564364_e561c35f0bed62ab6f34401ea654bba8.jpg', alt: 'Thu Phương đeo kính ngồi ghế ô tô, sticker đùi gà pixel', cap: 'Đeo kính, thắt dây an toàn, kèm đùi gà', note: 'Có cả dấu giận đỏ trên đầu. Ai chọc Phương vậy, khai mau để tớ xử lý.', tilt: -2.4 },
+ { src: '/assets/photos/1792333718099_2079411400958404155_6695953289154564364_b7545302a311cd7ba721aec6dd876ca4.jpg', alt: 'Thu Phương với filter lấp lánh và mũi chó', cap: 'Filter lấp lánh, mũi chó, điểm 10 dễ thương', note: 'Tấm này đăng story là reach tăng vọt, tớ làm marketing nên tớ biết.', tilt: 1.9 },
+ { src: '/assets/photos/1792333745172_2079411400958404155_6695953289154564364_7ddb9679374faf4f337979d2e405d1dd.jpg', alt: 'Ảnh ghép 3 khung Thu Phương với thỏ bông', cap: 'Ghép 3 khung, thêm thỏ bông, xinh gấp ba', note: 'Ba khung ba biểu cảm, khung nào cũng hợp avatar. Kế toán tương lai mà photogenic vậy đó.', tilt: -1.4 },
+ { src: '/assets/photos/1792333769088_2079411400958404155_6695953289154564364_0642a9efb10a2ac5eed7b1fe5f4eb95c.jpg', alt: 'Thu Phương đội mũ lưỡi trai sáng màu, chu môi', cap: 'Đội mũ, chu môi, chuẩn bị đi chơi Tết', note: 'Biểu cảm này mà không được lì xì thêm là hơi vô lý nha.', tilt: 2.3 },
+];
+const WISHES = ['Năm mới tiền vào như nước, deadline tự né Phương ra','Sổ cái 2027 của Phương: toàn ghi có niềm vui, không ghi nợ buồn','Chúc Phương ăn bánh chưng không ngán, nhận lì xì mỏi tay','Reach niềm vui 100%, CTR nụ cười cực cao, conversion hạnh phúc tuyệt đối','Năm mới học kế toán nhẹ nhàng, cân đối mọi thứ trừ cân nặng sau Tết','Chúc Phương luôn có người nhớ sinh nhật 24/04 của mình','Pháo hoa nổ giòn, vận may nổ theo, Phương chỉ việc cười','Một năm mới xinh hơn filter, vui hơn story, giàu hơn ví sau Tết'];
+const CHIBI_LINES = ['Tết tới rồi Phương ơi!','Lì xì đi nào, chibi chờ nè!','Ăn bánh chưng chưa đó?','Sổ cái hôm nay cân chưa?','Bấm nữa đi, chibi thích lắm!','Năm mới xinh xỉu luôn á','Đi hái lộc đầu năm thôi','Ôm cái nào'];
+const TERM_LINES = ['$ npm run chuc-tet --for="Thu Phuong"','ok - build pháo hoa thành công','ok - deploy lì xì lên production','> console.log("Chúc mừng năm mới, Phương!")','ok - campaign "Tết này có Phương" đang chạy...'];
+type Scene = 'home' | 'count' | 'photos' | 'fire' | 'letter';
+const NAV: [Scene, string, string][] = [['home','Trang chủ','home'],['count','Đếm ngược','clock'],['photos','Ảnh xinh','image'],['fire','Pháo hoa','sparkle'],['letter','Thư nè','mail']];
+const ICON_PATHS: Record<string, string[]> = {
+ home: ['M3 10.5 12 3l9 7.5','M5 9.5V21h14V9.5','M9.5 21v-6h5v6'],
+ clock: ['M12 7v5l3 2'],
+ image: ['M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z','M3 16l5-5 4 4 3-3 6 6'],
+ sparkle: ['M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1'],
+ mail: ['M3 6h18v12H3z','M3 7l9 6 9-6'],
+ music: ['M9 18V6l10-2v11'],
+ pause: ['M8.5 5v14M15.5 5v14'],
  heart: ['M12 20.3S4 15.5 4 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.9c0 5.6-8 10.4-8 10.4z'],
  cake: ['M4 21h16','M5 21v-5h14v5','M5 16c2.3 1.6 4.7-1.6 7 0s4.7-1.6 7 0','M12 12V9'],
  book: ['M6 3h13v18H6z','M6 3v18','M10 8h5M10 12h5'],
@@ -173,10 +194,37 @@ function Chibi() {
  {err ? <span className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-amber-300 bg-red-700 shadow-xl"><TetIcon k="lixi" className="h-14 w-14" /></span> : <img src="/assets/stickers/chibi-tet.png" alt="Chibi áo dài đỏ cầm lì xì" onError={() => setErr(true)} className="h-28 w-auto drop-shadow-[0_10px_20px_rgba(0,0,0,.45)] sm:h-36" draggable={false} />}
  </button></div>);
 }
+function Login({ onDone }: { onDone: () => void }) {
+ const [user, setUser] = useState('Thu Phương');
+ const [pass, setPass] = useState('');
+ const [err, setErr] = useState('');
+ const submit = (e: React.FormEvent) => {
+  e.preventDefault();
+  const u = user.trim().toLowerCase();
+  if (!u.includes('phương') && !u.includes('phuong')) { setErr('Tài khoản này chỉ dành cho Thu Phương thôi nha'); return; }
+  if (!['2404', '24/04', '24042006'].includes(pass.trim())) { setErr('Sai mật khẩu rồi. Gợi ý: ngày sinh của Phương, viết liền 4 số'); return; }
+  onDone();
+ };
+ return (<div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#2a0a12]/80 p-4 backdrop-blur-md">
+ <form onSubmit={submit} className="glass-panel w-full max-w-sm rounded-[2rem] p-6 text-center shadow-2xl sm:p-8">
+ <img src="/assets/stickers/chibi-tet.png" alt="Chibi áo dài đỏ cầm lì xì" className="chibi-dance mx-auto h-32 w-auto drop-shadow-[0_10px_20px_rgba(0,0,0,.45)]" draggable={false} />
+ <h1 className="font-display text-glow-gold mt-3 text-3xl font-bold">Đăng nhập Tết</h1>
+ <p className="mt-2 text-sm text-amber-100/85">Khu vực riêng dành cho Thu Phương. Đăng nhập xong là vào chơi Tết luôn.</p>
+ <label className="mt-5 block text-left text-sm font-semibold text-amber-200">Tên đăng nhập
+ <input value={user} onChange={e => setUser(e.target.value)} className="mt-1.5 w-full rounded-2xl border border-amber-300/40 bg-black/40 px-4 py-3 text-base text-amber-50 outline-none focus:border-amber-300" placeholder="Thu Phương" autoComplete="username" /></label>
+ <label className="mt-4 block text-left text-sm font-semibold text-amber-200">Mật khẩu
+ <input value={pass} onChange={e => setPass(e.target.value)} type="password" inputMode="numeric" className="mt-1.5 w-full rounded-2xl border border-amber-300/40 bg-black/40 px-4 py-3 text-base text-amber-50 outline-none focus:border-amber-300" placeholder="••••" autoComplete="current-password" /></label>
+ <p className="mt-2 text-left text-xs text-amber-100/60">Gợi ý: ngày sinh của Phương, viết liền 4 số (ddmm)</p>
+ {err && <p className="mt-3 rounded-xl bg-rose-500/25 px-3 py-2 text-sm font-semibold text-rose-100">{err}</p>}
+ <button type="submit" className="mt-5 w-full rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-6 py-3.5 text-lg font-bold text-white shadow-lg">Vào chơi Tết</button>
+ <div className="mt-5"><IconRow /></div>
+ </form></div>);
+}
 export default function App() {
  const now = useNow();
  const [scene, setScene] = useState<Scene>('home');
  const [demoNY, setDemoNY] = useState(false);
+ const [loggedIn, setLoggedIn] = useState(() => sessionStorage.getItem('tet-login') === '1');
  const [lightbox, setLightbox] = useState(-1);
  const [opened, setOpened] = useState(false);
  const [hugs, setHugs] = useState(0); const [hearts, setHearts] = useState<number[]>([]);
@@ -191,6 +239,7 @@ export default function App() {
  const hug = () => { setHugs(h => h + 1); const id = Date.now() + Math.random(); setHearts(h => [...h.slice(-7), id]); setTimeout(() => setHearts(h => h.filter(x => x !== id)), 1200); };
  return (<div className="relative min-h-dvh text-amber-50">
  <Decor still={still} />
+ {!loggedIn && <Login onDone={() => { sessionStorage.setItem('tet-login', '1'); setLoggedIn(true); audio.current?.play().then(() => setPlaying(true)).catch(() => {}); }} />}
  <audio ref={audio} src="/assets/audio/music.mp3" loop preload="none" onError={() => setNoMusic(true)} onPause={() => setPlaying(false)} />
  <header className="relative z-20 flex items-center justify-between px-4 pt-4 sm:px-8">
  <p className="flex items-center gap-2 font-bold text-amber-200"><TetIcon k="lantern" className="h-10 w-10" />Tết này có Thu Phương</p>
