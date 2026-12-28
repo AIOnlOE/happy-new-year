@@ -126,7 +126,7 @@ export function Chibi() {
   };
 
   return (
-    <div className="fixed bottom-20 right-3 z-30 flex flex-col items-end sm:bottom-24 sm:right-6">
+    <div className="fixed bottom-4 right-3 z-30 flex flex-col items-end sm:bottom-6 sm:right-6">
       {line && (
         <p className="mb-2 flex max-w-[220px] items-center gap-1.5 rounded-2xl rounded-br-sm bg-amber-100 px-3 py-2 text-sm font-semibold text-red-800 shadow-lg">
           <TetIcon name="dao" className="h-6 w-6" />
@@ -144,7 +144,7 @@ export function Chibi() {
             alt="Chibi áo dài đỏ cầm lì xì"
             onError={() => setImageError(true)}
             draggable={false}
-            className="h-28 w-auto drop-shadow-[0_10px_20px_rgba(0,0,0,.45)] sm:h-36"
+            className="h-24 w-auto drop-shadow-[0_10px_20px_rgba(0,0,0,.45)] sm:h-36"
           />
         )}
       </button>

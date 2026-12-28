@@ -12,7 +12,7 @@ import { Chibi, Decor, IconRow } from './components/decor';
 import { HeartIcon, Icon, TetIcon } from './components/icons';
 import { Login } from './components/Login';
 import { Fireworks, Ledger, Lixi, Terminal } from './components/widgets';
-import { NAV_ITEMS, NEW_YEAR_AT, PHOTOS, type Scene } from './data/content';
+import { NEW_YEAR_AT, PHOTOS } from './data/content';
 
 // Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
 const IS_DEMO = new URLSearchParams(location.search).get('demo') === 'true';
@@ -63,7 +63,8 @@ function nextBirthdayAt(now: number): number {
 export default function App() {
   const now = useNow();
   // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
-  const [scene, setScene] = useState<Scene>('home');
+  // Luồng một trang: pháo hoa -> phong thư -> trang chính cuộn dọc.
+  const [stage, setStage] = useState<'fireworks' | 'letter' | 'main'>('fireworks');
   const [demoNewYear, setDemoNewYear] = useState(false);
   // Đã đăng nhập chưa; đọc từ sessionStorage để tải lại trang không hỏi lại.
   const [loggedIn, setLoggedIn] = useState(
@@ -91,12 +92,6 @@ export default function App() {
   const countdown = splitDuration(NEW_YEAR_AT - now);
   const birthday = splitDuration(nextBirthdayAt(now) - now);
 
-  // Vừa qua giao thừa thì tự nhảy sang cảnh pháo hoa.
-  const wasNewYear = useRef(isNewYear);
-  useEffect(() => {
-    if (isNewYear && !wasNewYear.current) setScene('fire');
-    wasNewYear.current = isNewYear;
-  }, [isNewYear]);
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
   const toggleMusic = useCallback(async () => {
@@ -119,6 +114,7 @@ export default function App() {
   const handleLoginDone = () => {
     sessionStorage.setItem(LOGIN_KEY, '1');
     setLoggedIn(true);
+    setStage('fireworks');
     // Bấm đăng nhập là cử chỉ người dùng nên nhạc được phép tự phát.
     audioRef.current
       ?.play()
@@ -183,22 +179,89 @@ export default function App() {
           >
             {demoNewYear ? 'Về trước giao thừa' : 'Bật trạng thái giao thừa'}
           </button>
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.scene}
-              className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1"
-              onClick={() => setScene(item.scene)}
-            >
-              <Icon name={item.icon} className="h-4 w-4" />
-              {item.label}
-            </button>
-          ))}
         </div>
       )}
 
-      <main className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-32 pt-8 sm:px-8">
+      {/* ===== Màn 1 sau đăng nhập: bắn pháo hoa chào năm mới ===== */}
+      {loggedIn && stage === 'fireworks' && (
+        <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-6 sm:px-8">
+          <div className="relative overflow-hidden rounded-[2rem]">
+            <div className="relative min-h-[72dvh] bg-gradient-to-b from-[#1a0510] via-red-950 to-[#2a0a12]">
+              <Fireworks auto still={reducedMotion} />
+              <div className="pointer-events-none relative z-10 px-4 pt-14 text-center">
+                <IconRow />
+                <h2 className="font-display text-glow-gold mt-5 text-4xl font-bold sm:text-6xl">
+                  Chúc mừng năm mới, Thu Phương!
+                </h2>
+                <p className="mx-auto mt-4 max-w-md text-amber-100/90">
+                  Pháo hoa này bắn riêng cho Phương đó. Chạm vào bầu trời để bắn thêm nè.
+                </p>
+              </div>
+              <div className="absolute inset-x-0 bottom-6 z-10 text-center">
+                <button
+                  onClick={() => setStage('letter')}
+                  className="rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+                >
+                  Tiếp theo nè
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ===== Màn 2: phong thư, bấm để mở đọc thư chúc ===== */}
+      {loggedIn && stage === 'letter' && (
+        <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-10 text-center sm:px-8">
+          <IconRow />
+          <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
+            Có một phong thư cho Phương
+          </h2>
+          {!letterOpened ? (
+            <button
+              onClick={() => setLetterOpened(true)}
+              aria-label="Mở phong thư"
+              className="group mx-auto mt-10 block"
+            >
+              <span className="relative flex h-52 w-80 max-w-[85vw] items-center justify-center rounded-2xl border-2 border-amber-300/70 bg-gradient-to-br from-red-700 to-red-900 shadow-2xl transition group-hover:scale-[1.03]">
+                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-400 text-4xl font-bold text-red-800 shadow-lg">
+                  福
+                </span>
+              </span>
+              <span className="mt-4 block font-semibold text-amber-200">
+                Bấm vào phong thư để mở nè Phương
+              </span>
+            </button>
+          ) : (
+            <>
+              <article className="polaroid-paper mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
+                <p className="font-bold">Gửi Phương,</p>
+                <p className="mt-3">
+                  Chúc mừng năm mới 2027! Đây là bức thư tớ viết tạm, nội dung chính thức
+                  tớ sẽ nghĩ kỹ rồi sửa sau. Trước mắt cứ chúc Phương một năm thật vui,
+                  thật khoẻ, học kế toán nhẹ nhàng và nhận lì xì mỏi tay.
+                </p>
+                <p className="mt-3">
+                  Cảm ơn Phương vì đã mở tới đây. Còn nhiều thứ hay ho ở phía sau nữa,
+                  bấm tiếp để xem nhé.
+                </p>
+                <p className="mt-4 text-right font-semibold">— người bạn hay trêu Phương</p>
+              </article>
+              <button
+                onClick={() => setStage('main')}
+                className="mt-8 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+              >
+                Vào trang chính nè
+              </button>
+            </>
+          )}
+        </section>
+      )}
+
+      {loggedIn && stage === 'main' && (
+      <main className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-24 pt-8 sm:px-8">
         {/* ===== Cảnh 1: Trang chủ ===== */}
-        {scene === 'home' && (
+        {stage === 'main' && (
           <section className="text-center">
             <IconRow />
             <h1 className="font-display text-glow-gold mt-6 text-4xl font-bold leading-tight sm:text-6xl">
@@ -213,14 +276,14 @@ export default function App() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <button
-                onClick={() => setScene('count')}
+                onClick={() => document.getElementById('dem-nguoc')?.scrollIntoView({ behavior: 'smooth' })}
                 className="flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-7 py-3.5 font-bold text-white shadow-lg"
               >
                 <Icon name="clock" />
                 Xem đếm ngược
               </button>
               <button
-                onClick={() => setScene('fire')}
+                onClick={() => document.getElementById('phao-hoa')?.scrollIntoView({ behavior: 'smooth' })}
                 className="flex items-center gap-2 rounded-full border border-amber-300/60 bg-red-900/60 px-7 py-3.5 font-bold"
               >
                 <Icon name="sparkle" />
@@ -238,8 +301,8 @@ export default function App() {
         )}
 
         {/* ===== Cảnh 2: Đếm ngược giao thừa + sinh nhật 24/04 ===== */}
-        {scene === 'count' && (
-          <section className="text-center">
+        {stage === 'main' && (
+          <section id="dem-nguoc" className="mt-16 scroll-mt-6 text-center">
             <IconRow />
             <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
               {isNewYear ? 'Chúc mừng năm mới 2027!' : 'Đếm ngược tới giao thừa'}
@@ -286,8 +349,8 @@ export default function App() {
         )}
 
         {/* ===== Cảnh 3: Ảnh xinh (4 ảnh thật, bấm để xem lớn) ===== */}
-        {scene === 'photos' && (
-          <section className="text-center">
+        {stage === 'main' && (
+          <section className="mt-16 text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
               <Icon name="image" className="h-9 w-9 text-amber-300" />
               Ảnh xinh của Phương
@@ -320,8 +383,8 @@ export default function App() {
         )}
 
         {/* ===== Cảnh 4: Pháo hoa (chạm vào trời để bắn) ===== */}
-        {scene === 'fire' && (
-          <section className="relative -mx-4 overflow-hidden text-center sm:mx-0 sm:rounded-[2rem]">
+        {stage === 'main' && (
+          <section id="phao-hoa" className="relative mt-16 scroll-mt-6 -mx-4 overflow-hidden text-center sm:mx-0 sm:rounded-[2rem]">
             <div className="relative min-h-[70dvh] bg-gradient-to-b from-[#1a0510] via-red-950 to-[#2a0a12]">
               <Fireworks auto={isNewYear} still={reducedMotion} />
               <div className="pointer-events-none relative z-10 px-4 pt-14">
@@ -344,8 +407,8 @@ export default function App() {
         )}
 
         {/* ===== Cảnh 5: Phong thư + nút Ôm cái nào ===== */}
-        {scene === 'letter' && (
-          <section className="text-center">
+        {stage === 'main' && (
+          <section className="mt-16 text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
               <Icon name="mail" className="h-9 w-9 text-amber-300" />
               Một phong thư nhỏ
@@ -411,33 +474,11 @@ export default function App() {
           </section>
         )}
       </main>
+      )}
 
       {/* Chibi áo dài góc phải, bấm vào là nói chuyện */}
       <Chibi />
 
-      {/* Thanh điều hướng 5 cảnh cố định ở đáy màn hình */}
-      <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-300/25 backdrop-blur"
-        style={{ backgroundColor: 'rgba(42,10,18,.92)' }}
-      >
-        <div className="mx-auto flex max-w-2xl justify-between px-2 py-2">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.scene}
-              onClick={() => setScene(item.scene)}
-              aria-current={scene === item.scene}
-              className={`flex items-center gap-1.5 rounded-full px-2.5 py-2 text-[12px] font-semibold sm:px-4 sm:text-sm ${
-                scene === item.scene
-                  ? 'bg-gradient-to-r from-red-600 to-amber-500 text-white'
-                  : 'text-amber-100/80'
-              }`}
-            >
-              <Icon name={item.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </nav>
 
       {/* Khung xem ảnh lớn, bấm ra ngoài hoặc nút Đóng để tắt */}
       {lightboxIndex >= 0 && (
