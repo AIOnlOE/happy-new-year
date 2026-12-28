@@ -1,7 +1,13 @@
+/* ============================================================
+   FILE: src/styles/global.css — MÀU SẮC + ANIMATION TOÀN TRANG
+   - Màu nền/font: @layer base. Thẻ kính: .glass-panel.
+   - Animation Tết ở cuối file (hoa rơi, đèn lồng, chibi...).
+   ============================================================ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Nền trang: đỏ Tết, font chữ, cuộn mượt. Đổi màu nền sửa background ở body. */
 @layer base {
   :root { color-scheme: dark; }
   html {
@@ -19,27 +25,31 @@
   }
 }
 
+/* Font tiêu đề thư pháp/serif + hiệu ứng chữ phát sáng vàng/hồng. */
 .font-display { font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif; }
 .text-glow-gold { text-shadow: 0 0 28px rgba(247,216,150,0.28), 0 2px 12px rgba(0,0,0,0.45); }
 .text-glow-pink { text-shadow: 0 0 26px rgba(245,172,201,0.28), 0 2px 10px rgba(0,0,0,0.45); }
+/* Thẻ kính mờ đỏ dùng cho đăng nhập, đếm ngược... */
 .glass-panel {
   background: linear-gradient(145deg, rgba(127,29,29,0.55) 0%, rgba(42,10,18,0.82) 100%);
   border: 1px solid rgba(245,158,11,0.35);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+/* Giấy ảnh polaroid trắng kem cho gallery + phong thư. */
 .polaroid-paper { background: linear-gradient(175deg, #fcfaf5 0%, #f5efe3 100%); color: #2c2420; }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #060916; }
 ::-webkit-scrollbar-thumb { background: rgba(247,216,150,0.22); border-radius: 9999px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(247,216,150,0.38); }
 :focus-visible { outline: 2px solid #f7d896; outline-offset: 3px; }
+/* Người dùng giảm chuyển động: tắt gần hết animation. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* Tet 2027 animations */
+/* ===== Animation Tết: hoa rơi, đèn lồng đung đưa, lân bay, sticker nhảy, chibi nhảy, tim bay ===== */
 @keyframes tet-petal-fall {
   0% { transform: translate3d(0,-6vh,0) rotate(0deg); opacity: 0; }
   8% { opacity: 0.95; }
@@ -69,6 +79,8 @@
 .tet-dragon { animation: tet-dragon-fly 26s ease-in-out infinite; will-change: transform; }
 .tet-bob { animation: tet-bob 3.2s ease-in-out infinite; }
 .chibi-dance { animation: chibi-dance 1.6s ease-in-out infinite; will-change: transform; }
+/* Rung nhẹ khi nhập sai mật khẩu PIN. */
+.tet-wiggle { animation: tet-wiggle 0.45s ease-in-out; }
 .tet-wiggle-hover:hover { animation: tet-wiggle 0.45s ease-in-out infinite; }
 .tet-heart-pop { animation: tet-heart-pop 1.15s ease-out forwards; }
 .terminal-caret { animation: tet-blink-caret 0.9s step-end infinite; }

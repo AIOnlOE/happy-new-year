@@ -1,8 +1,14 @@
+// ============================================================
+// FILE: src/components/widgets.tsx — PHÁO HOA + RÚT QUẺ + SỔ CÁI + TERMINAL
+// - Quẻ/lời chúc sửa ở src/data/content.ts (FORTUNES), logic rút quẻ ở Lixi.
+// - Sổ cái: LEDGER_ROWS. Terminal: TERMINAL_LINES trong content.ts.
+// ============================================================
 // Các khối tương tác: pháo hoa, bao lì xì, sổ cái kế toán, terminal marketing.
 import { useEffect, useRef, useState } from 'react';
 import { FORTUNES, TERMINAL_LINES, type Fortune } from '../data/content';
 import { Icon, TetIcon } from './icons';
 
+// Một hạt pháo hoa trên canvas.
 interface Particle {
   x: number;
   y: number;
@@ -18,6 +24,7 @@ interface FireworksProps {
   still: boolean;
 }
 
+// Bầu trời pháo hoa: chạm để bắn, auto=true thì giao thừa tự nổ.
 export function Fireworks({ auto, still }: FireworksProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const burstRef = useRef<(x: number, y: number) => void>(() => {});
@@ -108,9 +115,11 @@ export function Fireworks({ auto, still }: FireworksProps) {
   );
 }
 
+// 3 bao lì xì để chọn.
 const ENVELOPE_INDEXES = [0, 1, 2];
 
 /** Mini-game rút quẻ đầu năm: chọn 1 trong 3 bao lì xì, không lưu dữ liệu. */
+// Mini-game rút quẻ: chọn 1 trong 3 bao, ra quẻ + điểm may mắn cộng dồn.
 export function Lixi() {
   const [selected, setSelected] = useState<number | null>(null);
   const [fortune, setFortune] = useState<Fortune | null>(null);
@@ -210,6 +219,7 @@ export function Lixi() {
   );
 }
 
+// Các dòng sổ cái năm mới (ghi có/ghi nợ). Sửa chữ sổ cái tại đây.
 const LEDGER_ROWS: { label: string; value: string; tone: string }[] = [
   { label: 'Ghi có: niềm vui', value: '+ vô hạn', tone: 'text-green-300' },
   { label: 'Ghi có: lì xì nhận được', value: '+ mỏi tay', tone: 'text-green-300' },
@@ -217,6 +227,7 @@ const LEDGER_ROWS: { label: string; value: string; tone: string }[] = [
   { label: 'Ghi nợ: buồn vu vơ', value: 'kết chuyển sang thùng rác', tone: 'text-rose-300' },
 ];
 
+// Thẻ Sổ cái năm mới của Phương ở trang chủ.
 export function Ledger() {
   return (
     <div className="glass-panel rounded-3xl p-5 text-left">
@@ -242,12 +253,14 @@ export function Ledger() {
   );
 }
 
+// Chỉ số marketing vui: Reach / CTR / Hashtag.
 const CAMPAIGN_STATS: { label: string; value: string }[] = [
   { label: 'Reach niềm vui', value: '100%' },
   { label: 'CTR nụ cười', value: 'cực cao' },
   { label: 'Hashtag', value: '#TetNayCoPhuong' },
 ];
 
+// Terminal tự gõ từng dòng lệnh chúc Tết.
 export function Terminal({ still }: { still: boolean }) {
   const [shown, setShown] = useState(still ? TERMINAL_LINES.length : 0);
 

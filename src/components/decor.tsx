@@ -1,8 +1,14 @@
+// ============================================================
+// FILE: src/components/decor.tsx — TRANG TRÍ TẾT + CHIBI
+// - Đèn lồng/câu đối/hoa rơi/đầu lân: component Decor.
+// - Dải sticker: IconRow. Chibi góc phải: Chibi (câu thoại ở content.ts).
+// ============================================================
 // Trang trí Tết: đèn lồng, câu đối, hoa rơi, đầu lân bay và chibi.
 import { useMemo, useRef, useState } from 'react';
 import { CHIBI_LINES } from '../data/content';
 import { Petal, TetIcon } from './icons';
 
+// Một chiếc đèn lồng đỏ đung đưa, label là chữ Phúc/Lộc/Thọ/Hỉ.
 function Lantern({ label, delay = '0s' }: { label: string; delay?: string }) {
   return (
     <div className="tet-lantern flex flex-col items-center" style={{ animationDelay: delay }}>
@@ -15,8 +21,10 @@ function Lantern({ label, delay = '0s' }: { label: string; delay?: string }) {
   );
 }
 
+// Màu cánh hoa đào/mai rơi.
 const PETAL_COLORS = ['#f9a8d4', '#fde047', '#fbcfe8', '#fda4af', '#fef08a'];
 
+// Lớp trang trí phủ toàn trang; still=true thì tắt chuyển động.
 export function Decor({ still }: { still: boolean }) {
   const petals = useMemo(
     () =>
@@ -81,8 +89,10 @@ export function Decor({ still }: { still: boolean }) {
   );
 }
 
+// Danh sách sticker Tết trong public/assets/stickers (không ghi đuôi .webp).
 const STICKERS = ['lixi', 'banh', 'cam', 'phao', 'lan', 'dao', 'dua', 'phaohoa'];
 
+// Dải 8 sticker Tết nhảy bob ở đầu mỗi cảnh.
 export function IconRow() {
   return (
     <div aria-hidden className="flex flex-wrap items-end justify-center gap-2 sm:gap-3">
@@ -108,6 +118,7 @@ export function Chibi() {
   const [imageError, setImageError] = useState(false);
   const timer = useRef(0);
 
+  // Bấm chibi: nói một câu ngẫu nhiên, 3,2 giây sau tự ẩn.
   const poke = () => {
     setLine(CHIBI_LINES[Math.floor(Math.random() * CHIBI_LINES.length)]);
     window.clearTimeout(timer.current);

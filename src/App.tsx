@@ -1,3 +1,10 @@
+// ============================================================
+// FILE: src/App.tsx — TRANG CHÍNH (muốn sửa chữ/giao diện thì vào đây)
+// - Tiêu đề trang chủ, đoạn giới thiệu: cảnh 'home' ở dưới.
+// - Nội dung thư: cảnh 'letter'. Ảnh + caption: src/data/content.ts.
+// - Đăng nhập: src/components/Login.tsx. Lì xì/sổ cái/terminal/pháo hoa:
+//   src/components/widgets.tsx. Trang trí/chibi: src/components/decor.tsx.
+// ============================================================
 // Trang Tết dành cho Thu Phương.
 // Bố cục: đăng nhập -> trang chủ -> đếm ngược -> ảnh -> pháo hoa -> thư.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +14,9 @@ import { Login } from './components/Login';
 import { Fireworks, Ledger, Lixi, Terminal } from './components/widgets';
 import { NAV_ITEMS, NEW_YEAR_AT, PHOTOS, type Scene } from './data/content';
 
+// Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
 const IS_DEMO = new URLSearchParams(location.search).get('demo') === 'true';
+// Khóa nhớ đã đăng nhập trong phiên trình duyệt hiện tại.
 const LOGIN_KEY = 'tet-login';
 
 /** Đồng hồ chạy mỗi giây để đếm ngược. */
@@ -20,6 +29,7 @@ function useNow(stepMs = 1000): number {
   return now;
 }
 
+// Thêm số 0 phía trước cho đồng hồ: 5 -> 05.
 const pad2 = (value: number) => String(Math.max(0, value)).padStart(2, '0');
 
 interface TimeParts {
@@ -29,6 +39,7 @@ interface TimeParts {
   seconds: number;
 }
 
+// Tách mili-giây còn lại thành ngày/giờ/phút/giây để hiển thị.
 function splitDuration(ms: number): TimeParts {
   const totalSeconds = Math.max(0, Math.floor(ms / 1000));
   return {
@@ -48,21 +59,29 @@ function nextBirthdayAt(now: number): number {
   return target;
 }
 
+// ===== Component chính: giữ toàn bộ trạng thái của trang =====
 export default function App() {
   const now = useNow();
+  // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
   const [scene, setScene] = useState<Scene>('home');
   const [demoNewYear, setDemoNewYear] = useState(false);
+  // Đã đăng nhập chưa; đọc từ sessionStorage để tải lại trang không hỏi lại.
   const [loggedIn, setLoggedIn] = useState(
     () => sessionStorage.getItem(LOGIN_KEY) === '1',
   );
+  // Ảnh đang xem lớn; -1 nghĩa là đang đóng khung xem ảnh.
   const [lightboxIndex, setLightboxIndex] = useState(-1);
+  // Phong thư đã mở chưa.
   const [letterOpened, setLetterOpened] = useState(false);
+  // Số lần bấm nút Ôm cái nào.
   const [hugCount, setHugCount] = useState(0);
   const [flyingHearts, setFlyingHearts] = useState<number[]>([]);
+  // Nhạc nền đang phát hay đang tắt.
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicMissing, setMusicMissing] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
 
+  // Người dùng bật giảm chuyển động thì tắt hiệu ứng bay/rơi.
   const reducedMotion = useMemo(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
@@ -79,6 +98,7 @@ export default function App() {
     wasNewYear.current = isNewYear;
   }, [isNewYear]);
 
+  // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
   const toggleMusic = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -95,6 +115,7 @@ export default function App() {
     }
   }, [musicPlaying]);
 
+  // Đăng nhập đúng: nhớ phiên + thử phát nhạc luôn.
   const handleLoginDone = () => {
     sessionStorage.setItem(LOGIN_KEY, '1');
     setLoggedIn(true);
@@ -105,6 +126,7 @@ export default function App() {
       .catch(() => {});
   };
 
+  // Bấm Ôm cái nào: tăng đếm + thả tim bay lên.
   const hug = () => {
     setHugCount((count) => count + 1);
     const id = Date.now() + Math.random();
@@ -116,9 +138,12 @@ export default function App() {
 
   return (
     <div className="relative min-h-dvh text-amber-50">
+      {/* Lớp trang trí Tết phủ toàn trang (đèn lồng, hoa rơi...) */}
       <Decor still={reducedMotion} />
+      {/* Chưa đăng nhập thì hiện trang đăng nhập phủ lên trên */}
       {!loggedIn && <Login onDone={handleLoginDone} />}
 
+      {/* Nhạc nền: file Khuong tự bỏ vào public/assets/audio/music.mp3 */}
       <audio
         ref={audioRef}
         src="/assets/audio/music.mp3"
@@ -128,6 +153,7 @@ export default function App() {
         onPause={() => setMusicPlaying(false)}
       />
 
+      {/* Thanh trên cùng: tên trang + nút bật/tắt nhạc */}
       <header className="relative z-20 flex items-center justify-between px-4 pt-4 sm:px-8">
         <p className="flex items-center gap-2 font-bold text-amber-200">
           <TetIcon name="lantern" className="h-10 w-10" />
@@ -147,6 +173,7 @@ export default function App() {
         </p>
       )}
 
+      {/* Thanh demo, chỉ hiện khi link có ?demo=true */}
       {IS_DEMO && (
         <div className="relative z-20 mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-black/50 p-3 text-sm sm:mx-8">
           <b>Demo:</b>
@@ -170,13 +197,14 @@ export default function App() {
       )}
 
       <main className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-32 pt-8 sm:px-8">
+        {/* ===== Cảnh 1: Trang chủ ===== */}
         {scene === 'home' && (
           <section className="text-center">
             <IconRow />
             <h1 className="font-display text-glow-gold mt-6 text-4xl font-bold leading-tight sm:text-6xl">
               Gửi Thu Phương
               <br />
-              <span className="text-amber-300">người bạn có một chút đặc biệt</span>
+              <span className="text-amber-300">cô kế toán có một chút đặc biệt</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-amber-100/90 sm:text-lg">
               Tết này tớ gói ghém một góc nhỏ online: có bánh chưng, đèn lồng, pháo hoa,
@@ -209,6 +237,7 @@ export default function App() {
           </section>
         )}
 
+        {/* ===== Cảnh 2: Đếm ngược giao thừa + sinh nhật 24/04 ===== */}
         {scene === 'count' && (
           <section className="text-center">
             <IconRow />
@@ -256,6 +285,7 @@ export default function App() {
           </section>
         )}
 
+        {/* ===== Cảnh 3: Ảnh xinh (4 ảnh thật, bấm để xem lớn) ===== */}
         {scene === 'photos' && (
           <section className="text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
@@ -289,6 +319,7 @@ export default function App() {
           </section>
         )}
 
+        {/* ===== Cảnh 4: Pháo hoa (chạm vào trời để bắn) ===== */}
         {scene === 'fire' && (
           <section className="relative -mx-4 overflow-hidden text-center sm:mx-0 sm:rounded-[2rem]">
             <div className="relative min-h-[70dvh] bg-gradient-to-b from-[#1a0510] via-red-950 to-[#2a0a12]">
@@ -312,6 +343,7 @@ export default function App() {
           </section>
         )}
 
+        {/* ===== Cảnh 5: Phong thư + nút Ôm cái nào ===== */}
         {scene === 'letter' && (
           <section className="text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
@@ -380,8 +412,10 @@ export default function App() {
         )}
       </main>
 
+      {/* Chibi áo dài góc phải, bấm vào là nói chuyện */}
       <Chibi />
 
+      {/* Thanh điều hướng 5 cảnh cố định ở đáy màn hình */}
       <nav
         className="fixed inset-x-0 bottom-0 z-30 border-t border-amber-300/25 backdrop-blur"
         style={{ backgroundColor: 'rgba(42,10,18,.92)' }}
@@ -405,6 +439,7 @@ export default function App() {
         </div>
       </nav>
 
+      {/* Khung xem ảnh lớn, bấm ra ngoài hoặc nút Đóng để tắt */}
       {lightboxIndex >= 0 && (
         <div
           role="dialog"

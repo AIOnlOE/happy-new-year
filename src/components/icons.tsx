@@ -1,5 +1,11 @@
+// ============================================================
+// FILE: src/components/icons.tsx — ICON NÚT BẤM + STICKER TẾT
+// - Icon: icon nét mảnh cho nút. TetIcon: sticker vẽ chi tiết
+//   (file ở public/assets/stickers/<tên>.webp).
+// ============================================================
 // Icon nét mảnh cho nút bấm và sticker Tết vẽ chi tiết.
 
+// Nét vẽ từng icon nút bấm (tọa độ SVG 24x24), thêm icon mới thì thêm ở đây.
 const ICON_PATHS: Record<string, string[]> = {
   home: ['M3 10.5 12 3l9 7.5', 'M5 9.5V21h14V9.5', 'M9.5 21v-6h5v6'],
   clock: ['M12 7v5l3 2'],
@@ -32,6 +38,7 @@ interface IconProps {
   className?: string;
 }
 
+// Icon nút bấm dùng chung: <Icon name="home" />.
 export function Icon({ name, className = 'h-5 w-5' }: IconProps) {
   return (
     <svg
@@ -61,6 +68,7 @@ export function Icon({ name, className = 'h-5 w-5' }: IconProps) {
   );
 }
 
+// Trái tim hồng bay lên khi bấm Ôm cái nào.
 export function HeartIcon({ className = 'h-6 w-6' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden>
@@ -95,6 +103,7 @@ export function TetIcon({ name, className = 'h-10 w-10' }: TetIconProps) {
   );
 }
 
+// Cánh hoa đào/mai rơi trang trí.
 export function Petal({ size, color }: { size: number; color: string }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden>

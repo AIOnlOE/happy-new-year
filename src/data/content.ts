@@ -1,10 +1,17 @@
+// ============================================================
+// FILE: src/data/content.ts — NỘI DUNG CHỮ/ẢNH/QUẺ (sửa chữ vào đây)
+// - Caption ảnh: PHOTOS. Quẻ lì xì: FORTUNES. Thoại chibi: CHIBI_LINES.
+// - Mốc giao thừa: NEW_YEAR_AT. Menu đáy: NAV_ITEMS.
+// ============================================================
 // Nội dung tĩnh của trang Tết dành cho Thu Phương.
 
 /** 00:00 ngày 01/01/2027 giờ Việt Nam (UTC+7). */
 export const NEW_YEAR_AT = Date.UTC(2026, 11, 31, 17, 0, 0);
 
+// 5 cảnh của trang: trang chủ / đếm ngược / ảnh / pháo hoa / thư.
 export type Scene = 'home' | 'count' | 'photos' | 'fire' | 'letter';
 
+// Thanh điều hướng đáy màn hình: tên cảnh + chữ hiện + icon.
 export const NAV_ITEMS: { scene: Scene; label: string; icon: string }[] = [
   { scene: 'home', label: 'Trang chủ', icon: 'home' },
   { scene: 'count', label: 'Đếm ngược', icon: 'clock' },
@@ -13,6 +20,7 @@ export const NAV_ITEMS: { scene: Scene; label: string; icon: string }[] = [
   { scene: 'letter', label: 'Thư nè', icon: 'mail' },
 ];
 
+// Một tấm ảnh: đường dẫn, mô tả, caption, ghi chú khi xem lớn, độ nghiêng.
 export interface Photo {
   src: string;
   alt: string;
@@ -21,6 +29,7 @@ export interface Photo {
   tilt: number;
 }
 
+// 4 ảnh thật của Phương (file ở public/assets/photos). Sửa caption/note tại đây.
 export const PHOTOS: Photo[] = [
   {
     src: '/assets/photos/1792333692754_2079411400958404155_6695953289154564364_e561c35f0bed62ab6f34401ea654bba8.jpg',
@@ -52,6 +61,7 @@ export const PHOTOS: Photo[] = [
   },
 ];
 
+// Lời chúc dự phòng của bao lì xì (quẻ chính nằm ở FORTUNES dưới).
 export const WISHES: string[] = [
   'Năm mới tiền vào như nước, deadline tự né Phương ra',
   'Sổ cái 2027 của Phương: toàn ghi có niềm vui, không ghi nợ buồn',
@@ -63,6 +73,7 @@ export const WISHES: string[] = [
   'Một năm mới xinh hơn filter, vui hơn story, giàu hơn ví sau Tết',
 ];
 
+// Một quẻ: tên quẻ, lời chúc, điểm may mắn, dòng ghi sổ, sticker.
 export interface Fortune {
   title: string;
   wish: string;
@@ -131,6 +142,7 @@ export const FORTUNES: Fortune[] = [
   },
 ];
 
+// Câu thoại chibi nói khi bấm vào; thêm câu thì thêm dòng vào đây.
 export const CHIBI_LINES: string[] = [
   'Tết tới rồi Phương ơi!',
   'Lì xì đi nào, chibi chờ nè!',
@@ -144,6 +156,7 @@ export const CHIBI_LINES: string[] = [
   'Quẻ này ghi sổ luôn nè!',
 ];
 
+// Dòng chữ terminal tự gõ ở trang chủ.
 export const TERMINAL_LINES: string[] = [
   '$ npm run chuc-tet --for="Thu Phuong"',
   'ok - build pháo hoa thành công',
