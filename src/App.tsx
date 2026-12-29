@@ -74,6 +74,8 @@ export default function App() {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   // Phong thư đã mở chưa.
   const [letterOpened, setLetterOpened] = useState(false);
+  // Giai đoạn tấm thiệp: bay ra -> nắp thư tự mở -> hiện lời nhắn.
+  const [letterPhase, setLetterPhase] = useState<'flying' | 'opening' | 'open'>('flying');
   // Số lần bấm nút Ôm cái nào.
   const [hugCount, setHugCount] = useState(0);
   const [flyingHearts, setFlyingHearts] = useState<number[]>([]);
@@ -87,6 +89,39 @@ export default function App() {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   );
+
+  // Pháo hoa bắn khoảng 7 giây thì tấm thiệp tự bay ra.
+  useEffect(() => {
+    if (!loggedIn || stage !== 'fireworks') return;
+    const timer = window.setTimeout(
+      () => {
+        setLetterPhase('flying');
+        setStage('letter');
+      },
+      reducedMotion ? 800 : 7000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [loggedIn, stage, reducedMotion]);
+
+  // Thiệp bay tới nơi thì nắp phong thư tự mở, rồi lời nhắn hiện ra.
+  useEffect(() => {
+    if (!loggedIn || stage !== 'letter' || letterOpened) return;
+    const openTimer = window.setTimeout(
+      () => setLetterPhase('opening'),
+      reducedMotion ? 100 : 1700,
+    );
+    const revealTimer = window.setTimeout(
+      () => {
+        setLetterPhase('open');
+        setLetterOpened(true);
+      },
+      reducedMotion ? 300 : 3200,
+    );
+    return () => {
+      window.clearTimeout(openTimer);
+      window.clearTimeout(revealTimer);
+    };
+  }, [loggedIn, stage, letterOpened, reducedMotion]);
 
   const isNewYear = now >= NEW_YEAR_AT || demoNewYear;
   const countdown = splitDuration(NEW_YEAR_AT - now);
@@ -194,15 +229,18 @@ export default function App() {
                   Chúc mừng năm mới, Thu Phương!
                 </h2>
                 <p className="mx-auto mt-4 max-w-md text-amber-100/90">
-                  Pháo hoa này bắn riêng cho Phương đó. Chạm vào bầu trời để bắn thêm nè.
+                  Pháo hoa này bắn riêng cho Phương đó. Chạm vào bầu trời để bắn thêm, chờ một chút sẽ có tấm thiệp bay ra nè.
                 </p>
               </div>
               <div className="absolute inset-x-0 bottom-6 z-10 text-center">
                 <button
-                  onClick={() => setStage('letter')}
+                  onClick={() => {
+                    setLetterPhase('flying');
+                    setStage('letter');
+                  }}
                   className="rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
                 >
-                  Tiếp theo nè
+                  Xem tấm thiệp bay ra nè
                 </button>
               </div>
             </div>
@@ -210,31 +248,41 @@ export default function App() {
         </section>
       )}
 
-      {/* ===== Màn 2: phong thư, bấm để mở đọc thư chúc ===== */}
+      {/* ===== Màn 2: tấm thiệp bay ra, phong thư tự mở, hiện lời nhắn ===== */}
       {loggedIn && stage === 'letter' && (
         <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-10 text-center sm:px-8">
           <IconRow />
           <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
-            Có một phong thư cho Phương
+            {letterOpened ? 'Lời nhắn gửi Phương' : 'Có một tấm thiệp bay tới nè'}
           </h2>
           {!letterOpened ? (
             <button
-              onClick={() => setLetterOpened(true)}
-              aria-label="Mở phong thư"
-              className="group mx-auto mt-10 block"
+              onClick={() => {
+                setLetterPhase('open');
+                setLetterOpened(true);
+              }}
+              aria-label="Mở phong thư ngay"
+              className="group mx-auto mt-12 block"
             >
-              <span className="relative flex h-52 w-80 max-w-[85vw] items-center justify-center rounded-2xl border-2 border-amber-300/70 bg-gradient-to-br from-red-700 to-red-900 shadow-2xl transition group-hover:scale-[1.03]">
-                <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-400 text-4xl font-bold text-red-800 shadow-lg">
-                  福
+              <span className="tet-envelope" data-phase={letterPhase}>
+                <span className="tet-envelope-paper">Gửi Phương…</span>
+                <span className="tet-envelope-body">
+                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-400 text-4xl font-bold text-red-800 shadow-lg">
+                    福
+                  </span>
                 </span>
+                <span className="tet-envelope-flap" />
               </span>
-              <span className="mt-4 block font-semibold text-amber-200">
-                Bấm vào phong thư để mở nè Phương
+              <span className="mt-6 block font-semibold text-amber-200">
+                {letterPhase === 'flying'
+                  ? 'Thiệp đang bay tới, chờ xíu nè Phương'
+                  : 'Phong thư đang tự mở ra đó'}
               </span>
             </button>
           ) : (
             <>
-              <article className="polaroid-paper mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
+              {/* LỜI NHẮN CHÍNH THỨC: Khuong viết sau, sửa nội dung trong thẻ article này. */}
+              <article className="polaroid-paper tet-letter-reveal mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
                 <p className="font-bold">Gửi Phương,</p>
                 <p className="mt-3">
                   Chúc mừng năm mới 2027! Đây là bức thư tớ viết tạm, nội dung chính thức
