@@ -346,3 +346,94 @@ export function Terminal({ still }: { still: boolean }) {
     </div>
   );
 }
+
+// ===== Quẻ đầu năm: lắc ống quẻ, một que bay ra, hiện lời quẻ =====
+// Nội dung quẻ sửa ở src/data/content.ts (FORTUNES).
+export function QueDauNam() {
+  const [phase, setPhase] = useState<'idle' | 'shaking' | 'revealed'>('idle');
+  const [fortune, setFortune] = useState<Fortune | null>(null);
+  const [lastTitle, setLastTitle] = useState('');
+  const [drawCount, setDrawCount] = useState(0);
+  const [totalPoints, setTotalPoints] = useState(0);
+
+  // Lắc ống khoảng 1 giây rồi một que quẻ bay ra.
+  const draw = () => {
+    if (phase === 'shaking') return;
+    setPhase('shaking');
+    window.setTimeout(() => {
+      const pool = FORTUNES.filter((item) => item.title !== lastTitle);
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      setFortune(next);
+      setLastTitle(next.title);
+      setDrawCount((value) => value + 1);
+      setTotalPoints((value) => value + next.points);
+      setPhase('revealed');
+    }, 1000);
+  };
+
+  return (
+    <div className="glass-panel mx-auto max-w-2xl rounded-[2rem] p-6 text-center sm:p-8">
+      <h3 className="font-display text-3xl font-bold text-amber-200 sm:text-4xl">
+        Quẻ đầu năm cho Phương
+      </h3>
+      <p className="mx-auto mt-2 max-w-md text-amber-100/85">
+        Đầu năm lắc ống quẻ một cái, xem năm 2027 của Phương rực rỡ tới mức nào nè.
+      </p>
+
+      <button
+        onClick={draw}
+        aria-label="Lắc ống quẻ đầu năm"
+        className="group mx-auto mt-8 block"
+      >
+        <span className={`tet-que-tube ${phase === 'shaking' ? 'tet-que-shaking' : ''}`}>
+          <span className="tet-que-sticks" aria-hidden>
+            <i style={{ transform: 'rotate(-14deg)' }} />
+            <i style={{ transform: 'rotate(-7deg)' }} />
+            <i />
+            <i style={{ transform: 'rotate(7deg)' }} />
+            <i style={{ transform: 'rotate(14deg)' }} />
+          </span>
+          {phase === 'revealed' && fortune && (
+            <span className="tet-que-stick-out">{fortune.title}</span>
+          )}
+          <span className="tet-que-body">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
+              福
+            </span>
+          </span>
+        </span>
+        <span className="mt-5 block font-semibold text-amber-200">
+          {phase === 'shaking'
+            ? 'Đang lắc quẻ, chờ xíu nè…'
+            : phase === 'revealed'
+              ? 'Lắc nữa để xin quẻ khác'
+              : 'Bấm vào ống quẻ để lắc nè Phương'}
+        </span>
+      </button>
+
+      {phase === 'revealed' && fortune && (
+        <article className="polaroid-paper tet-letter-reveal mx-auto mt-7 max-w-xl rounded-2xl p-6 text-left shadow-2xl">
+          <div className="flex items-center gap-3">
+            <TetIcon name={fortune.sticker} className="h-14 w-14 shrink-0" />
+            <div>
+              <p className="font-display text-2xl font-bold text-red-800">{fortune.title}</p>
+              <p className="text-sm font-semibold text-stone-500">
+                Điểm may mắn: {fortune.points}/100
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 leading-relaxed">{fortune.wish}</p>
+          <p className="mt-3 border-t border-dashed border-stone-300 pt-3 text-sm italic text-stone-600">
+            {fortune.ledger}
+          </p>
+        </article>
+      )}
+
+      {drawCount > 0 && (
+        <p className="mt-5 text-sm font-semibold text-amber-200/90">
+          Đã xin {drawCount} quẻ · tổng {totalPoints} điểm may mắn ghi có cho Phương
+        </p>
+      )}
+    </div>
+  );
+}

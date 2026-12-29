@@ -43,13 +43,13 @@ export function Decor({ still }: { still: boolean }) {
       <div className="absolute left-2 top-0 sm:left-8">
         <Lantern label="福" />
       </div>
-      <div className="absolute left-[16%] top-0 hidden sm:block">
+      <div className="absolute left-[24%] top-0 hidden lg:block">
         <Lantern label="禄" delay=".7s" />
       </div>
       <div className="absolute right-2 top-0 sm:right-8">
         <Lantern label="寿" delay=".4s" />
       </div>
-      <div className="absolute right-[16%] top-0 hidden sm:block">
+      <div className="absolute right-[24%] top-0 hidden lg:block">
         <Lantern label="喜" delay="1.1s" />
       </div>
 
@@ -61,12 +61,12 @@ export function Decor({ still }: { still: boolean }) {
       </div>
 
       {!still && (
-        <div className="tet-dragon absolute left-0 top-[9%]">
+        <div className="tet-dragon absolute left-0 top-[42%] opacity-90">
           <img
             src="/assets/stickers/lan.webp"
             alt=""
             draggable={false}
-            className="w-24 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,.45)] sm:w-32"
+            className="w-14 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,.45)] sm:w-20"
           />
         </div>
       )}
@@ -126,7 +126,7 @@ export function Chibi() {
   };
 
   return (
-    <div className="fixed bottom-4 right-3 z-30 flex flex-col items-end sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-3 z-30 flex flex-col items-end sm:bottom-6 sm:right-6 lg:right-16">
       {line && (
         <p className="mb-2 flex max-w-[220px] items-center gap-1.5 rounded-2xl rounded-br-sm bg-amber-100 px-3 py-2 text-sm font-semibold text-red-800 shadow-lg">
           <TetIcon name="dao" className="h-6 w-6" />
