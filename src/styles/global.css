@@ -166,3 +166,76 @@
   z-index: 0;
 }
 .tet-letter-reveal { animation: tet-letter-reveal 0.8s ease-out both; }
+
+/* ===== Ống quẻ đầu năm: lắc ống, que quẻ bay ra ===== */
+@keyframes tet-que-shake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-7deg) translateY(-6px); }
+  30% { transform: rotate(6deg) translateY(2px); }
+  45% { transform: rotate(-6deg) translateY(-7px); }
+  60% { transform: rotate(5deg) translateY(2px); }
+  75% { transform: rotate(-4deg) translateY(-4px); }
+  90% { transform: rotate(2deg) translateY(0); }
+}
+@keyframes tet-que-stick-out {
+  0% { transform: translate(-50%, 46px) rotate(0deg); opacity: 0; }
+  55% { transform: translate(-50%, -64px) rotate(-5deg); opacity: 1; }
+  100% { transform: translate(-50%, -52px) rotate(-3deg); opacity: 1; }
+}
+.tet-que-tube {
+  position: relative;
+  display: block;
+  width: 168px;
+  height: 218px;
+  margin-inline: auto;
+  margin-top: 58px;
+}
+.tet-que-shaking { animation: tet-que-shake 0.95s ease-in-out; }
+.tet-que-sticks {
+  position: absolute;
+  left: 50%;
+  top: -52px;
+  z-index: 1;
+  display: flex;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+.tet-que-sticks i {
+  display: block;
+  width: 11px;
+  height: 96px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #fde68a, #d97706);
+  box-shadow: inset 0 0 0 1px rgba(120,53,15,0.35);
+  transform-origin: bottom center;
+}
+.tet-que-body {
+  position: absolute;
+  inset: 34px 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(252, 211, 77, 0.75);
+  border-radius: 18px 18px 26px 26px;
+  background:
+    linear-gradient(180deg, rgba(252,211,77,0.9) 0 14px, transparent 14px),
+    linear-gradient(160deg, #dc2626, #7f1d1d);
+  box-shadow: 0 24px 44px rgba(0,0,0,0.45);
+}
+.tet-que-stick-out {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  z-index: 3;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fef3c7, #fde68a);
+  color: #991b1b;
+  font-weight: 800;
+  font-size: 14px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+  animation: tet-que-stick-out 0.75s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}

@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chibi, Decor, IconRow } from './components/decor';
 import { HeartIcon, Icon, TetIcon } from './components/icons';
 import { Login } from './components/Login';
-import { Fireworks, Ledger, Lixi, Terminal } from './components/widgets';
+import { Fireworks, QueDauNam } from './components/widgets';
 import { NEW_YEAR_AT, PHOTOS } from './data/content';
 
 // Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
@@ -199,7 +199,7 @@ export default function App() {
         </button>
       </header>
       {musicMissing && (
-        <p className="relative z-20 px-4 text-right text-xs text-amber-200/70">
+        <p className="relative z-20 mx-4 mt-2 w-fit rounded-full bg-black/45 px-3 py-1 text-xs text-amber-200/90 sm:mx-8 sm:ml-auto">
           Nhạc đang được chuẩn bị, xem Tết chay trước nha
         </p>
       )}
@@ -338,12 +338,9 @@ export default function App() {
                 Bắn pháo hoa luôn
               </button>
             </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              <Ledger />
-              <Terminal still={reducedMotion} />
-            </div>
-            <div className="mt-5">
-              <Lixi />
+            {/* Quẻ đầu năm: lắc ống quẻ nhận lời chúc (thay sổ cái/terminal cũ) */}
+            <div className="mt-10">
+              <QueDauNam />
             </div>
           </section>
         )}
@@ -390,9 +387,6 @@ export default function App() {
               </p>
             </div>
 
-            <div className="mx-auto mt-5 max-w-lg">
-              <Lixi />
-            </div>
           </section>
         )}
 
@@ -447,9 +441,6 @@ export default function App() {
                     : 'Giao thừa pháo sẽ tự nổ, giờ tập bắn trước nè.'}
                 </p>
               </div>
-            </div>
-            <div className="mx-auto mt-5 max-w-lg px-4 sm:px-0">
-              <Lixi />
             </div>
           </section>
         )}
