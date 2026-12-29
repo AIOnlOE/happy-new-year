@@ -18,6 +18,15 @@ interface Particle {
   hue: number;
 }
 
+// Một quả pháo đang bay từ dưới lên trời, tới điểm hẹn thì nổ.
+interface Rocket {
+  x: number;
+  y: number;
+  vy: number;
+  targetY: number;
+  hue: number;
+}
+
 interface FireworksProps {
   /** Tự nổ liên tục khi đã giao thừa. */
   auto: boolean;
@@ -39,6 +48,7 @@ export function Fireworks({ auto, still }: FireworksProps) {
     let height = 0;
     let frame = 0;
     const particles: Particle[] = [];
+    const rockets: Rocket[] = [];
 
     const resize = () => {
       width = canvas.width = canvas.offsetWidth;
@@ -47,8 +57,7 @@ export function Fireworks({ auto, still }: FireworksProps) {
     resize();
     window.addEventListener('resize', resize);
 
-    burstRef.current = (x, y) => {
-      const baseHue = [0, 45, 330, 120, 200][Math.floor(Math.random() * 5)];
+    const explode = (x: number, y: number, baseHue: number) => {
       for (let i = 0; i < 70; i++) {
         const angle = (i / 70) * Math.PI * 2;
         const speed = 1.6 + Math.random() * 3.4;
@@ -63,8 +72,39 @@ export function Fireworks({ auto, still }: FireworksProps) {
       }
     };
 
+    // Phóng một quả pháo từ mép dưới bay lên trời, tới điểm hẹn thì nổ.
+    burstRef.current = (x, y) => {
+      rockets.push({
+        x,
+        y: height,
+        vy: -(9 + Math.random() * 3),
+        targetY: y,
+        hue: [0, 45, 330, 120, 200][Math.floor(Math.random() * 5)],
+      });
+    };
+
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rocket = rockets[i];
+        rocket.y += rocket.vy;
+        rocket.vy += 0.12;
+        // Vệt lửa vàng phía sau quả pháo đang bay lên.
+        ctx.beginPath();
+        ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${rocket.hue}, 95%, 70%, 1)`;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(rocket.x, rocket.y + 4);
+        ctx.lineTo(rocket.x, rocket.y + 26);
+        ctx.strokeStyle = 'hsla(45, 100%, 65%, 0.75)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        if (rocket.y <= rocket.targetY || rocket.vy >= -1) {
+          explode(rocket.x, rocket.y, rocket.hue);
+          rockets.splice(i, 1);
+        }
+      }
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -85,6 +125,16 @@ export function Fireworks({ auto, still }: FireworksProps) {
     };
     tick();
 
+    if (auto && !still) {
+      for (let i = 0; i < 5; i++) {
+        window.setTimeout(() => {
+          burstRef.current(
+            width * (0.15 + Math.random() * 0.7),
+            height * (0.15 + Math.random() * 0.4),
+          );
+        }, i * 450);
+      }
+    }
     const interval =
       auto && !still
         ? window.setInterval(() => {
