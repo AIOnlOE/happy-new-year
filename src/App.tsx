@@ -229,7 +229,7 @@ export default function App() {
                   <p className="mt-2">Chúc cô nương năm mới nè:</p>
                   <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
                   <p>— Deadline báo cáo tự né, Excel không tự nhảy số, thầy cô chấm bài tay mềm như bún.</p>
-                  <p>— Toai dân marketing, cô nương dân kế toán, hai hệ khác nhau nên toai chúc theo giọng lập trình cho dễ chạy: năm mới của cô nương vận hành mượt mà, không lỗi, không treo; tiền vào thì tự cộng dồn, buồn phiền thì tự bị xoá khỏi hệ thống, còn deadline cứ để nó đứng ngoài chương trình.</p>
+                  <p>— Năm mới của cô nương cứ chạy mượt như chương trình không lỗi: tiền vào tự cộng dồn, buồn phiền tự bị xoá khỏi hệ thống, còn deadline thì đứng ngoài chờ, không được phép chạy vào.</p>
                   <p className="mt-2">
                     Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
                     nào là nhân phẩm kế toán của cô nương quyết. Rút xong tui ghi nợ sổ
