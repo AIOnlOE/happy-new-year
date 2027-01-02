@@ -231,10 +231,10 @@ export default function App() {
                   <p>— Chuyện học hành thì môn nào cũng qua nhẹ như lật trang vở: bài tập nhóm gặp toàn đồng đội có tâm, thuyết trình nói câu nào thầy cô gật câu đó, điểm số đẹp đều, deadline báo cáo tự né xa, Excel với phần mềm kế toán chạy ngoan không tự nhảy số, đi thực tập gặp sếp dễ thương, việc nhẹ lương cao, đúng chuyên ngành mơ ước.</p>
                   <p>— Năm mới của cô nương cứ chạy mượt như chương trình không lỗi: tiền vào tự cộng dồn, buồn phiền tự bị xoá khỏi hệ thống, còn deadline thì đứng ngoài chờ, không được phép chạy vào.</p>
                   <p className="mt-2">
-                    Năm mới 2027, Thu Phương cứ rực rỡ như pháo hoa đêm giao thừa,
-                    học giỏi, cười nhiều hơn chu môi. À mà sinh nhật Thu Phương
-                    ngày nào vậy, khai mau để toai ghi vào sổ cái, năm sau còn biết
-                    đường chúc cho đúng ngày, không chúc trễ đâu.
+                    Năm mới 2027, chúc Thu Phương rực rỡ như pháo hoa đêm giao
+                    thừa, học giỏi, cười nhiều hơn chu môi. Mà này, sinh nhật của
+                    Thu Phương là ngày nào thế? Nói toai nghe để toai ghi vào sổ
+                    cái, sang năm còn chúc đúng ngày, không để cô nương phải nhắc.
                   </p>
                   <p className="font-hand mt-4 text-right text-3xl font-bold leading-tight">
                     — người bạn hay trêu Phương,
