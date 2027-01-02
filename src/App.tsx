@@ -222,7 +222,7 @@ export default function App() {
                   <p className="mt-2">
                     Thôi thì toai chơi hệ khác: không lì xì tiền mặt, toai lì xì
                     nguyên cái web này. Bao lì xì của người ta mở ra có tiền, bao của
-                    toai mở ra có cổng xuân, album, thiệp với màn rút phong bao —
+                    toai mở ra có cổng xuân, album với thiệp —
                     combo này thị trường chưa ai bán đâu. Tạm định giá 500k, cô nương
                     ghi nhận doanh thu hộ toai, lãi lỗ tính sau nha.
                   </p>
@@ -231,15 +231,10 @@ export default function App() {
                   <p>— Chuyện học hành thì môn nào cũng qua nhẹ như lật trang vở: bài tập nhóm gặp toàn đồng đội có tâm, thuyết trình nói câu nào thầy cô gật câu đó, điểm số đẹp đều, deadline báo cáo tự né xa, Excel với phần mềm kế toán chạy ngoan không tự nhảy số, đi thực tập gặp sếp dễ thương, việc nhẹ lương cao, đúng chuyên ngành mơ ước.</p>
                   <p>— Năm mới của cô nương cứ chạy mượt như chương trình không lỗi: tiền vào tự cộng dồn, buồn phiền tự bị xoá khỏi hệ thống, còn deadline thì đứng ngoài chờ, không được phép chạy vào.</p>
                   <p className="mt-2">
-                    Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
-                    nào là nhân phẩm kế toán của cô nương quyết. Rút xong tui ghi nợ sổ
-                    cái, Tết gặp nhau thanh toán. Cấm bùng kèo, bùng là tui đăng bài
-                    bóc phốt, reach đảm bảo cao.
-                  </p>
-                  <p className="mt-2">
-                    Bịp vậy thôi, chúc thật nè: 2027 cô nương phải khoẻ, vui, cười
-                    nhiều hơn chu môi, và luôn có người nhớ sinh nhật 24/04. Ví dụ
-                    như toai nè.
+                    Nói đùa vậy thôi, chúc thật nè: 2027 cô nương cứ khoẻ, vui, học
+                    giỏi, cười nhiều hơn chu môi, và luôn có người nhớ sinh nhật
+                    24/04 của cô nương. Ví dụ như toai, năm nào cũng nhớ, không cần
+                    nhắc.
                   </p>
                   <p className="font-hand mt-4 text-right text-3xl font-bold leading-tight">
                     — người bạn hay trêu Phương,
