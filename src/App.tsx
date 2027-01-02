@@ -32,6 +32,7 @@ export default function App() {
   const [lixiPhase, setLixiPhase] = useState<'flying' | 'insert' | 'shuffle' | 'closed' | 'picked'>('flying');
   const [lixiPicked, setLixiPicked] = useState(-1);
   const [lixiPopup, setLixiPopup] = useState(false);
+  const [lixiPlays, setLixiPlays] = useState(0);
   const [lixiRound, setLixiRound] = useState(0);
   // Nhạc nền đang phát hay đang tắt.
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -335,6 +336,7 @@ export default function App() {
                       lixiAmounts.map((_, i) => (i === index ? 10 : others.pop() ?? 20)),
                     );
                     setLixiPicked(index);
+                    setLixiPlays((plays) => plays + 1);
                     setLixiPhase('picked');
                   }}
                   aria-label={faceUp ? `Phong bao ${amount}k` : 'Phong bao lì xì'}
@@ -381,45 +383,66 @@ export default function App() {
           </div>
           {lixiPhase === 'picked' && lixiPopup && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-              <div className="lixi-pop relative w-full max-w-sm rounded-lg border-2 border-[#2c0a10] bg-[#fff8ea] px-6 py-7 text-center text-[#57101a] shadow-[8px_8px_0_rgba(0,0,0,0.4)]">
+              <div className="lixi-pop relative flex w-full max-w-xl items-stretch gap-4 rounded-lg border-2 border-[#2c0a10] bg-[#fff8ea] px-5 py-6 text-[#57101a] shadow-[8px_8px_0_rgba(0,0,0,0.4)] sm:gap-5 sm:px-6">
                 <span className="tape" aria-hidden="true" />
-                <p className="font-hand text-3xl font-bold">10k nè cô nương</p>
-                <p className="mt-3 text-[15px] leading-relaxed">
-                  Chụp màn hình này lại rồi gửi toai làm bằng chứng nha. Không
-                  chụp là toai giả vờ quên, sổ cái cũng không ghi đâu đó.
-                </p>
-                <p className="mt-2 text-[15px] leading-relaxed">
-                  Mấy bao kia mở hết rồi đó, nhìn cho đỡ tiếc thôi chứ không
-                  đổi được đâu. Nhân phẩm kế toán của Puw, toai xin phép không
-                  bình luận thêm.
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setLixiRound((round) => round + 1)}
-                    className="btn-tet rounded-lg px-5 py-2.5 font-bold"
-                  >
-                    Rút lại nè, chưa phục
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setLixiPopup(false)}
-                    className="btn-tet rounded-lg px-5 py-2.5 font-bold"
-                  >
-                    Để toai ngắm thêm
-                  </button>
+                <div className="flex w-2/5 shrink-0 flex-col items-center justify-center gap-3">
+                  <img
+                    src={MONEY_IMAGES[10]}
+                    alt="Tờ 10.000 đồng"
+                    className="w-full -rotate-3 rounded-sm border border-[#2c0a10]/50 shadow-md"
+                    draggable={false}
+                  />
+                  <p className="font-hand text-2xl font-bold">10.000 đồng</p>
+                </div>
+                <div className="min-w-0 flex-1 text-left">
+                  <p className="font-hand text-3xl font-bold">10k nè cô nương</p>
+                  <p className="mt-2 text-[15px] leading-relaxed">
+                    Chụp màn hình này lại rồi gửi toai làm bằng chứng nha.
+                    Không chụp là toai giả vờ quên, sổ cái cũng không ghi đâu
+                    đó.
+                  </p>
+                  <p className="mt-2 text-[15px] leading-relaxed">
+                    Mấy bao kia mở hết rồi đó, nhìn cho đỡ tiếc thôi chứ không
+                    đổi được đâu. Nhân phẩm kế toán của Puw, toai xin phép
+                    không bình luận thêm.
+                  </p>
+                  <p className="mt-2 text-[15px] font-semibold leading-relaxed">
+                    {lixiPlays < 2
+                      ? 'Cô nương còn một lượt rút nữa đó, cân nhắc cho kỹ nha.'
+                      : 'Hết hai lượt rồi nha, kết quả này chốt sổ luôn.'}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    {lixiPlays < 2 && (
+                      <button
+                        type="button"
+                        onClick={() => setLixiRound((round) => round + 1)}
+                        className="btn-tet rounded-lg px-5 py-2.5 font-bold"
+                      >
+                        Rút lại nè, chưa phục
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setLixiPopup(false)}
+                      className="btn-tet rounded-lg px-5 py-2.5 font-bold"
+                    >
+                      Để toai ngắm thêm
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           )}
           {lixiPhase === 'picked' && (
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <button
-                onClick={() => setLixiRound((round) => round + 1)}
-                className="btn-tet rounded-xl bg-amber-400 px-8 py-3.5 font-extrabold text-[#57101a]"
-              >
-                Rút lại nè, chưa phục
-              </button>
+              {lixiPlays < 2 && (
+                <button
+                  onClick={() => setLixiRound((round) => round + 1)}
+                  className="btn-tet rounded-xl bg-amber-400 px-8 py-3.5 font-extrabold text-[#57101a]"
+                >
+                  Rút lại nè, chưa phục
+                </button>
+              )}
               <button
                 onClick={() => {
                   setStage('main');
