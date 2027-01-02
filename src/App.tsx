@@ -6,18 +6,15 @@
 //   src/components/widgets.tsx. Trang trí/chibi: src/components/decor.tsx.
 // ============================================================
 // Trang Tết dành cho Thu Phương.
-// Bố cục: đăng nhập -> trang chủ -> đếm ngược -> ảnh -> pháo hoa -> thư.
+// Bố cục: cổng xuân (index.html) -> album ảnh của Phương -> trang chính cuộn dọc.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chibi, Decor, IconRow } from './components/decor';
 import { HeartIcon, Icon, TetIcon } from './components/icons';
-import { Login } from './components/Login';
 import { Fireworks, QueDauNam } from './components/widgets';
 import { NEW_YEAR_AT, PHOTOS } from './data/content';
 
 // Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
 const IS_DEMO = new URLSearchParams(location.search).get('demo') === 'true';
-// Khóa nhớ đã đăng nhập trong phiên trình duyệt hiện tại.
-const LOGIN_KEY = 'tet-login';
 
 /** Đồng hồ chạy mỗi giây để đếm ngược. */
 function useNow(stepMs = 1000): number {
@@ -64,12 +61,10 @@ export default function App() {
   const now = useNow();
   // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
   // Luồng một trang: pháo hoa -> phong thư -> trang chính cuộn dọc.
-  const [stage, setStage] = useState<'fireworks' | 'letter' | 'main'>('fireworks');
+  const [stage, setStage] = useState<'fireworks' | 'letter' | 'main'>('main');
   const [demoNewYear, setDemoNewYear] = useState(false);
-  // Đã đăng nhập chưa; đọc từ sessionStorage để tải lại trang không hỏi lại.
-  const [loggedIn, setLoggedIn] = useState(
-    () => sessionStorage.getItem(LOGIN_KEY) === '1',
-  );
+  // Không còn màn nhập PIN: mở cổng xuân là vào thẳng album của Phương.
+  const [loggedIn] = useState(true);
   // Ảnh đang xem lớn; -1 nghĩa là đang đóng khung xem ảnh.
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   // Phong thư đã mở chưa.
@@ -89,6 +84,18 @@ export default function App() {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   );
+
+  // Cổng xuân chưa mở thì cuộn sẵn tới album phía sau cổng,
+  // để đập cổng một cái là thấy album của Phương ngay.
+  useEffect(() => {
+    if (sessionStorage.getItem('tet-gate-opened') === '1') return;
+    const timer = window.setTimeout(() => {
+      document
+        .getElementById('album-phuong')
+        ?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Pháo hoa bắn khoảng 7 giây thì tấm thiệp tự bay ra.
   useEffect(() => {
@@ -145,18 +152,6 @@ export default function App() {
     }
   }, [musicPlaying]);
 
-  // Đăng nhập đúng: nhớ phiên + thử phát nhạc luôn.
-  const handleLoginDone = () => {
-    sessionStorage.setItem(LOGIN_KEY, '1');
-    setLoggedIn(true);
-    setStage('fireworks');
-    // Bấm đăng nhập là cử chỉ người dùng nên nhạc được phép tự phát.
-    audioRef.current
-      ?.play()
-      .then(() => setMusicPlaying(true))
-      .catch(() => {});
-  };
-
   // Bấm Ôm cái nào: tăng đếm + thả tim bay lên.
   const hug = () => {
     setHugCount((count) => count + 1);
@@ -171,9 +166,6 @@ export default function App() {
     <div className="relative min-h-dvh text-amber-50">
       {/* Lớp trang trí Tết phủ toàn trang (đèn lồng, hoa rơi...) */}
       <Decor still={reducedMotion} />
-      {/* Chưa đăng nhập thì hiện trang đăng nhập phủ lên trên */}
-      {!loggedIn && <Login onDone={handleLoginDone} />}
-
       {/* Nhạc nền: file Khuong tự bỏ vào public/assets/audio/music.mp3 */}
       <audio
         ref={audioRef}
@@ -392,7 +384,7 @@ export default function App() {
 
         {/* ===== Cảnh 3: Ảnh xinh (4 ảnh thật, bấm để xem lớn) ===== */}
         {stage === 'main' && (
-          <section className="mt-16 text-center">
+          <section id="album-phuong" className="mt-16 scroll-mt-6 text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
               <Icon name="image" className="h-9 w-9 text-amber-300" />
               Ảnh xinh của Phương
