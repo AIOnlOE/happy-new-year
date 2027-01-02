@@ -227,8 +227,8 @@ export default function App() {
                     ghi nhận doanh thu hộ toai, lãi lỗ tính sau nha.
                   </p>
                   <p className="mt-2">Chúc cô nương năm mới nè:</p>
-                  <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
-                  <p>— Deadline báo cáo tự né, Excel không tự nhảy số, thầy cô chấm bài tay mềm như bún.</p>
+                  <p>— Học kế toán thì đầu óc lúc nào cũng tỉnh như vừa cân xong sổ: chứng từ tự xếp ngay ngắn, hoá đơn không thất lạc, số liệu vào sổ cái là khớp ngay từ lần đầu, bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn, còn tiền lì xì với lương thưởng sau này cứ thế mà tăng, không khấu hao nổi.</p>
+                  <p>— Chuyện học hành thì môn nào cũng qua nhẹ như lật trang vở: bài tập nhóm gặp toàn đồng đội có tâm, thuyết trình nói câu nào thầy cô gật câu đó, điểm số đẹp đều, deadline báo cáo tự né xa, Excel với phần mềm kế toán chạy ngoan không tự nhảy số, đi thực tập gặp sếp dễ thương, việc nhẹ lương cao, đúng chuyên ngành mơ ước.</p>
                   <p>— Năm mới của cô nương cứ chạy mượt như chương trình không lỗi: tiền vào tự cộng dồn, buồn phiền tự bị xoá khỏi hệ thống, còn deadline thì đứng ngoài chờ, không được phép chạy vào.</p>
                   <p className="mt-2">
                     Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
