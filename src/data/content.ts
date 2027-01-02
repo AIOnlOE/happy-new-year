@@ -35,14 +35,14 @@ export const PHOTOS: Photo[] = [
     src: '/assets/photos/1792333692754_2079411400958404155_6695953289154564364_e561c35f0bed62ab6f34401ea654bba8.jpg',
     alt: 'Puw đeo kính ngồi ghế ô tô, sticker đùi gà pixel',
     caption: 'Đeo kính, thắt dây an toàn, kèm đùi gà',
-    note: 'Có cả dấu giận đỏ trên đầu. Ai chọc Puw vậy, khai mau để tớ xử lý.',
+    note: 'Có cả dấu giận đỏ trên đầu. Ai chọc Puw vậy, khai mau để mình xử lý.',
     tilt: -2.4,
   },
   {
     src: '/assets/photos/1792333718099_2079411400958404155_6695953289154564364_b7545302a311cd7ba721aec6dd876ca4.jpg',
     alt: 'Puw với filter lấp lánh và mũi chó',
     caption: 'Filter lấp lánh, mũi chó, điểm 10 dễ thương',
-    note: 'Tấm này đăng story là reach tăng vọt, tớ làm marketing nên tớ biết.',
+    note: 'Tấm này đăng story là reach tăng vọt, mình làm marketing nên tui biết.',
     tilt: 1.9,
   },
   {

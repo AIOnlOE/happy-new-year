@@ -215,7 +215,7 @@ export default function App() {
                   <p className="font-hand text-4xl font-bold">Gửi Phương,</p>
                   <p className="mt-2">Ê, chúc mừng năm mới 2027 nha.</p>
                   <p className="mt-2">
-                    Tớ tính lì xì tiền mặt cho sang, mà mở sổ cái ra kiểm tra thì
+                    Tui tính lì xì tiền mặt cho sang, mà mở sổ cái ra kiểm tra thì
                     thấy: tài khoản tình cảm dư dả, tài khoản tiền mặt đang… âm nhẹ,
                     chờ kiểm toán xác nhận.
                   </p>
@@ -231,14 +231,14 @@ export default function App() {
                   <p>— Reach viral organic, không tốn tiền ads, KPI xinh đẹp vượt target, đăng story nào cháy story đó.</p>
                   <p className="mt-2">
                     Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
-                    nào là nhân phẩm kế toán của Phương quyết. Rút xong tớ ghi nợ sổ
-                    cái, Tết gặp nhau thanh toán. Cấm bùng kèo, bùng là tớ đăng bài
+                    nào là nhân phẩm kế toán của Phương quyết. Rút xong mình ghi nợ sổ
+                    cái, Tết gặp nhau thanh toán. Cấm bùng kèo, bùng là tui đăng bài
                     bóc phốt, reach đảm bảo cao.
                   </p>
                   <p className="mt-2">
                     Bịp vậy thôi, chúc thật nè: 2027 Phương phải khoẻ, vui, cười
                     nhiều hơn chu môi, và luôn có người nhớ sinh nhật 24/04. Ví dụ
-                    như tớ.
+                    như toai nè.
                   </p>
                   <p className="font-hand mt-4 text-right text-3xl font-bold leading-tight">
                     — người bạn hay trêu Phương,
@@ -273,10 +273,10 @@ export default function App() {
           </h2>
           <p className="mx-auto mt-3 max-w-md text-amber-100/90">
             {lixiPhase === 'reveal'
-              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa tớ đóng hết lại đó.'
+              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa mình đóng hết lại đó.'
               : lixiPhase === 'closed'
                 ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
-                : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Tớ ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
+                : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
           </p>
           <div className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
             {lixiAmounts.map((amount, index) => {
@@ -356,7 +356,7 @@ export default function App() {
               Ảnh xinh của Puw
             </h2>
             <p className="font-hand mt-2 text-2xl text-amber-200">
-              bốn tấm tớ thích nhất, bấm vào ảnh để xem lớn nè
+              bốn tấm tui thích nhất, bấm vào ảnh để xem lớn nè
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6">
               {PHOTOS.map((photo, index) => (
