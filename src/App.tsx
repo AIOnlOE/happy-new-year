@@ -220,10 +220,11 @@ export default function App() {
                     chờ kiểm toán xác nhận.
                   </p>
                   <p className="mt-2">
-                    Nên thôi, toai tự code cái web này tặng Phương luôn. Gõ code thì
-                    ít, ngồi sửa bug thì nhiều, deploy lên được là mừng muốn xỉu.
-                    Công sức này quy đổi ra lì xì cũng phải 500k, Phương ghi nhận
-                    doanh thu hộ toai nha.
+                    Thôi thì toai chơi hệ khác: không lì xì tiền mặt, toai lì xì
+                    nguyên cái web này. Bao lì xì của người ta mở ra có tiền, bao của
+                    toai mở ra có cổng xuân, album, thiệp với màn rút phong bao —
+                    combo này thị trường chưa ai bán đâu. Tạm định giá 500k, cô nương
+                    ghi nhận doanh thu hộ toai, lãi lỗ tính sau nha.
                   </p>
                   <p className="mt-2">Chúc cô nương năm mới nè:</p>
                   <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
