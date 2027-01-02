@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang='vi'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Tết này có Thu Phương · Chúc mừng năm mới 2027</title>
+    <meta name='description' content='Một góc Tết online dành cho Thu Phương: pháo hoa, lì xì, bánh chưng, sổ cái năm mới và lời chúc 2027.' />
+    <meta name='theme-color' content='#7f1d1d' />
+    <meta name='robots' content='noindex, nofollow' />
+    <meta property='og:type' content='website' />
+    <meta property='og:locale' content='vi_VN' />
+    <meta property='og:title' content='Tết này có Thu Phương · Chúc mừng năm mới 2027' />
+    <meta property='og:description' content='Pháo hoa, lì xì, chibi áo dài và một phong thư nhỏ chúc Thu Phương năm mới 2027.' />
+    <meta property='og:image' content='/assets/og/og-image.jpg' />
+    <meta property='og:image:width' content='1200' />
+    <meta property='og:image:height' content='630' />
+    <meta property='og:image:alt' content='Không khí Tết 2027 với pháo hoa và đèn lồng' />
+    <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:title' content='Tết này có Thu Phương · Chúc mừng năm mới 2027' />
+    <meta name='twitter:description' content='Pháo hoa, lì xì, chibi áo dài và một phong thư nhỏ chúc Thu Phương năm mới 2027.' />
+    <meta name='twitter:image' content='/assets/og/og-image.jpg' />
+    <link rel='icon' type='image/svg+xml' href='/assets/favicon/favicon.svg' />
+    <link rel='icon' type='image/png' sizes='32x32' href='/assets/favicon/favicon-32x32.png' />
+    <link rel='apple-touch-icon' sizes='180x180' href='/assets/favicon/apple-touch-icon.png' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link href='https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap' rel='stylesheet' />
+    <style>
+      #tet-gate{position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;background:#7f0d16;font-family:'Be Vietnam Pro',sans-serif;-webkit-tap-highlight-color:transparent}
+      #tet-gate:focus-visible{outline:3px solid #ffd166;outline-offset:-6px}
+      .gate-door{position:absolute;top:0;width:50.5%;height:100%;transition:transform 1.5s cubic-bezier(.7,0,.2,1);background:radial-gradient(circle at 25% 28%,rgba(255,183,71,.22),transparent 30%),radial-gradient(circle at 78% 72%,rgba(255,120,90,.16),transparent 34%),repeating-radial-gradient(circle at 50% 50%,rgba(255,205,110,.055) 0 2px,transparent 2px 34px),linear-gradient(160deg,#d90429,#a4131f 48%,#7f0d16)}
+      .gate-door:before{content:'';position:absolute;inset:16px;border:2px solid rgba(255,205,110,.55);box-shadow:inset 0 0 0 5px rgba(127,13,22,.35),inset 0 0 42px rgba(0,0,0,.28)}
+      .gate-door-left{left:0;border-right:3px solid rgba(255,205,110,.75)}
+      .gate-door-right{right:0;border-left:3px solid rgba(69,10,16,.65)}
+      #tet-gate.open .gate-door-left{transform:translateX(-103%)}
+      #tet-gate.open .gate-door-right{transform:translateX(103%)}
+      .gate-center{position:absolute;inset:0;transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+      #tet-gate.open .gate-center{opacity:0;transform:scale(1.07)}
+      .gate-title{position:absolute;top:5.5%;left:50%;transform:translateX(-50%);text-align:center;color:#ffd98a;text-shadow:0 2px 14px rgba(0,0,0,.45);white-space:nowrap}
+      .gate-title small{display:block;letter-spacing:.55em;text-indent:.55em;font-size:clamp(10px,1.5vw,15px);font-weight:600}
+      .gate-title strong{display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(38px,6.5vw,72px);line-height:1.05;background:linear-gradient(180deg,#fff0b8,#f3c969 55%,#c98a1d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+      .gate-title span{display:block;letter-spacing:.45em;text-indent:.45em;font-size:clamp(11px,1.6vw,16px);font-weight:600}
+      .gate-drum{position:absolute;top:47%;left:50%;width:min(37vmin,340px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffedb0 0 7%,#d99a2b 8% 17%,#f6d27c 18% 29%,#b97a1e 30% 41%,#eec25e 42% 57%,#a96f18 58% 71%,#e2ae45 72% 87%,#8a5a12 88% 100%);box-shadow:0 18px 55px rgba(0,0,0,.5),inset 0 0 0 6px rgba(255,233,168,.65),inset 0 0 45px rgba(90,50,0,.55)}
+      .gate-drum:before{content:'';position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(90,50,0,.6) 0 2deg,transparent 2deg 9deg);-webkit-mask:radial-gradient(circle,transparent 57%,#000 58% 79%,transparent 80%);mask:radial-gradient(circle,transparent 57%,#000 58% 79%,transparent 80%)}
+      .gate-drum:after{content:'';position:absolute;inset:17%;border-radius:50%;border:3px dashed rgba(90,50,0,.65);box-shadow:inset 0 0 0 10px rgba(255,233,168,.28)}
+      .gate-drum svg{position:absolute;inset:27%;width:46%;height:46%;filter:drop-shadow(0 2px 3px rgba(90,50,0,.6))}
+      .gate-branch{position:absolute;top:-8px;width:min(38vw,440px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+      .branch-left{left:-12px}
+      .branch-right{right:-12px;transform:scaleX(-1)}
+      .knocker{position:absolute;top:43%;width:92px;text-align:center;transform:translateX(-50%)}
+      .gate-door-left .knocker{left:46%}
+      .gate-door-right .knocker{left:54%}
+      .knocker .mount{display:block;color:#f3c969;font-size:42px;line-height:.7;text-shadow:0 3px 8px rgba(0,0,0,.45)}
+      .knocker .ring{display:block;width:64px;height:64px;margin:-4px auto 0;border:8px solid #e8b84b;border-radius:50%;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 2px 5px rgba(255,255,255,.65);animation:ring-sway 2.6s ease-in-out infinite;transform-origin:50% -12px}
+      .knocker .tassel{position:relative;display:block;width:26px;height:82px;margin:-8px auto 0;background:repeating-linear-gradient(90deg,#e01e37 0 3px,#9d0208 3px 6px);clip-path:polygon(34% 0,66% 0,94% 100%,6% 100%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+      .knocker .tassel:before{content:'';position:absolute;top:0;left:2px;right:2px;height:13px;background:linear-gradient(180deg,#ffe9a8,#c98a1d);border-radius:4px}
+      @keyframes ring-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+      .gate-hill{position:absolute;bottom:-46px;width:62%;height:150px;background:radial-gradient(circle at 30% 18%,#3f9d4e,#1d6b35 58%,#0f4d26);border-top:5px solid #e8b84b}
+      .gate-door-left .gate-hill{left:-8%;border-radius:0 100% 0 0}
+      .gate-door-right .gate-hill{right:-8%;border-radius:100% 0 0 0}
+      .gate-hill:before{content:'✿ ✿';position:absolute;bottom:58px;font-size:25px;letter-spacing:18px}
+      .gate-door-left .gate-hill:before{left:18%;color:#ffd166}
+      .gate-door-right .gate-hill:before{right:18%;color:#ff9eb5}
+      .gate-hint{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;color:#fff3d6;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+      .gate-hint em{display:block;font-family:'Playfair Display',serif;font-size:clamp(19px,3vw,30px);color:#ffd98a;margin-bottom:9px}
+      .gate-hint span{display:inline-block;padding:9px 18px;border:1px solid rgba(255,217,138,.75);border-radius:999px;background:rgba(69,10,16,.55);font-size:clamp(12px,1.8vw,15px);animation:hint-pulse 1.8s ease-in-out infinite}
+      @keyframes hint-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+      @media (max-width:640px){.gate-branch{width:58vw}.gate-drum{width:58vw;top:44%}.knocker{top:45%;width:70px}.knocker .ring{width:46px;height:46px;border-width:6px}.knocker .tassel{height:62px}.gate-door-left .knocker{left:38%}.gate-door-right .knocker{left:62%}.gate-hill{height:112px}.gate-hint{bottom:4%}}
+      @media (prefers-reduced-motion:reduce){.gate-door,.gate-center{transition:none}.knocker .ring,.gate-hint span{animation:none}}
+    </style>
+  </head>
+  <body class='bg-[#2a0a12] text-amber-50 antialiased'>
+    <div id='tet-gate' role='button' tabindex='0' aria-label='Mở cổng xuân'>
+      <div class='gate-door gate-door-left'><div class='knocker'><span class='mount'>✿</span><span class='ring'></span><span class='tassel'></span></div><div class='gate-hill'></div></div>
+      <div class='gate-door gate-door-right'><div class='knocker'><span class='mount'>✿</span><span class='ring'></span><span class='tassel'></span></div><div class='gate-hill'></div></div>
+      <div class='gate-center'>
+        <svg class='gate-branch branch-left' viewBox='0 0 420 230' aria-hidden='true'><defs><g id='mai'><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffcf3f' stroke='#e39a00'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffd95e' stroke='#e39a00' transform='rotate(72)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffcf3f' stroke='#e39a00' transform='rotate(144)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffd95e' stroke='#e39a00' transform='rotate(216)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffcf3f' stroke='#e39a00' transform='rotate(288)'/><circle r='6' fill='#e07b00'/></g></defs><path d='M-12 34 C90 8 195 42 302 94 C352 118 396 116 428 94' fill='none' stroke='#5b2d16' stroke-width='8' stroke-linecap='round'/><path d='M92 28 C130 62 178 76 232 76 M210 58 C238 92 282 108 330 106' fill='none' stroke='#5b2d16' stroke-width='5' stroke-linecap='round'/><use href='#mai' transform='translate(54 44) scale(1.25)'/><use href='#mai' transform='translate(122 30) scale(1.5)'/><use href='#mai' transform='translate(196 58) scale(1.15)'/><use href='#mai' transform='translate(268 92) scale(1.35)'/><use href='#mai' transform='translate(344 108) scale(1.05)'/><use href='#mai' transform='translate(158 88) scale(.85)'/><use href='#mai' transform='translate(238 118) scale(.8)'/><circle cx='88' cy='76' r='9' fill='#ffb703'/><circle cx='312' cy='66' r='8' fill='#ffb703'/><circle cx='388' cy='92' r='9' fill='#ffb703'/></svg>
+        <svg class='gate-branch branch-right' viewBox='0 0 420 230' aria-hidden='true'><defs><g id='dao'><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ff9eb5' stroke='#e56b8c'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffc2d1' stroke='#e56b8c' transform='rotate(72)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ff9eb5' stroke='#e56b8c' transform='rotate(144)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ffc2d1' stroke='#e56b8c' transform='rotate(216)'/><ellipse cx='0' cy='-14' rx='10' ry='15' fill='#ff9eb5' stroke='#e56b8c' transform='rotate(288)'/><circle r='6' fill='#c9184a'/></g></defs><path d='M-12 34 C90 8 195 42 302 94 C352 118 396 116 428 94' fill='none' stroke='#5b2d16' stroke-width='8' stroke-linecap='round'/><path d='M92 28 C130 62 178 76 232 76 M210 58 C238 92 282 108 330 106' fill='none' stroke='#5b2d16' stroke-width='5' stroke-linecap='round'/><use href='#dao' transform='translate(54 44) scale(1.25)'/><use href='#dao' transform='translate(122 30) scale(1.5)'/><use href='#dao' transform='translate(196 58) scale(1.15)'/><use href='#dao' transform='translate(268 92) scale(1.35)'/><use href='#dao' transform='translate(344 108) scale(1.05)'/><use href='#dao' transform='translate(158 88) scale(.85)'/><use href='#dao' transform='translate(238 118) scale(.8)'/><circle cx='88' cy='76' r='9' fill='#ff8fab'/><circle cx='312' cy='66' r='8' fill='#ff8fab'/><circle cx='388' cy='92' r='9' fill='#ff8fab'/></svg>
+        <div class='gate-title'><small>MỪNG XUÂN</small><strong>Đinh Mùi</strong><span>— 2027 —</span></div>
+        <div class='gate-drum'><svg viewBox='0 0 100 100' aria-hidden='true'><polygon points='50,4 58,37 91,19 65,45 96,50 65,55 91,81 58,63 50,96 42,63 9,81 35,55 4,50 35,45 9,19 42,37' fill='#8a5a12' stroke='#ffe9a8' stroke-width='2'/></svg></div>
+        <div class='gate-hint'><em>Tết này có Thu Phương</em><span>Chạm vào vòng cửa để mở cổng xuân</span></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var gate = document.getElementById('tet-gate');
+        if (!gate) return;
+        if (sessionStorage.getItem('tet-gate-opened') === '1') { gate.remove(); return; }
+        function openGate() {
+          sessionStorage.setItem('tet-gate-opened', '1');
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.remove(); return; }
+          gate.classList.add('open');
+          gate.style.pointerEvents = 'none';
+          setTimeout(function () { gate.remove(); }, 1650);
+        }
+        gate.addEventListener('click', openGate);
+        gate.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGate(); }
+        });
+      })();
+    </script>
+    <div id='root'></div>
+    <script type='module' src='/src/main.tsx'></script>
+  </body>
+</html>
