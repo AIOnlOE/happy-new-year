@@ -9,30 +9,15 @@
 // Bố cục: cổng xuân (index.html) -> album ảnh của Phương -> trang chính cuộn dọc.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chibi, Decor, IconRow } from './components/decor';
-import { HeartIcon, Icon, TetIcon } from './components/icons';
+import { Icon, TetIcon } from './components/icons';
 import { Fireworks } from './components/widgets';
-import { NEW_YEAR_AT, PHOTOS } from './data/content';
-
-// Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
-const IS_DEMO = new URLSearchParams(location.search).get('demo') === 'true';
-
-/** Đồng hồ chạy mỗi giây để đếm ngược. */
-function useNow(stepMs = 1000): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), stepMs);
-    return () => window.clearInterval(id);
-  }, [stepMs]);
-  return now;
-}
+import { PHOTOS } from './data/content';
 
 // ===== Component chính: giữ toàn bộ trạng thái của trang =====
 export default function App() {
-  const now = useNow();
   // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
   // Luồng một trang: pháo hoa -> phong thư -> trang chính cuộn dọc.
   const [stage, setStage] = useState<'fireworks' | 'letter' | 'main'>('main');
-  const [demoNewYear, setDemoNewYear] = useState(false);
   // Không còn màn nhập PIN: mở cổng xuân là vào thẳng album của Phương.
   const [loggedIn] = useState(true);
   // Ảnh đang xem lớn; -1 nghĩa là đang đóng khung xem ảnh.
@@ -41,9 +26,6 @@ export default function App() {
   const [letterOpened, setLetterOpened] = useState(false);
   // Giai đoạn tấm thiệp: bay ra -> nắp thư tự mở -> hiện lời nhắn.
   const [letterPhase, setLetterPhase] = useState<'flying' | 'opening' | 'open'>('flying');
-  // Số lần bấm nút Ôm cái nào.
-  const [hugCount, setHugCount] = useState(0);
-  const [flyingHearts, setFlyingHearts] = useState<number[]>([]);
   // Nhạc nền đang phát hay đang tắt.
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicMissing, setMusicMissing] = useState(false);
@@ -88,7 +70,6 @@ export default function App() {
     };
   }, [loggedIn, stage, letterOpened, reducedMotion]);
 
-  const isNewYear = now >= NEW_YEAR_AT || demoNewYear;
 
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
@@ -107,16 +88,6 @@ export default function App() {
       setMusicMissing(true);
     }
   }, [musicPlaying]);
-
-  // Bấm Ôm cái nào: tăng đếm + thả tim bay lên.
-  const hug = () => {
-    setHugCount((count) => count + 1);
-    const id = Date.now() + Math.random();
-    setFlyingHearts((hearts) => [...hearts.slice(-7), id]);
-    window.setTimeout(() => {
-      setFlyingHearts((hearts) => hearts.filter((heart) => heart !== id));
-    }, 1200);
-  };
 
   return (
     <div className="relative min-h-dvh text-amber-50">
@@ -150,19 +121,6 @@ export default function App() {
         <p className="relative z-20 mx-4 mt-2 w-fit rounded-full bg-black/45 px-3 py-1 text-xs text-amber-200/90 sm:mx-8 sm:ml-auto">
           Nhạc đang được chuẩn bị, xem Tết chay trước nha
         </p>
-      )}
-
-      {/* Thanh demo, chỉ hiện khi link có ?demo=true */}
-      {IS_DEMO && (
-        <div className="relative z-20 mx-4 mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-black/50 p-3 text-sm sm:mx-8">
-          <b>Demo:</b>
-          <button
-            className="rounded-full bg-red-700 px-3 py-1"
-            onClick={() => setDemoNewYear((value) => !value)}
-          >
-            {demoNewYear ? 'Về trước giao thừa' : 'Bật trạng thái giao thừa'}
-          </button>
-        </div>
       )}
 
       {/* ===== Màn 1 sau đăng nhập: bắn pháo hoa chào năm mới ===== */}
@@ -246,15 +204,11 @@ export default function App() {
               <button
                 onClick={() => {
                   setStage('main');
-                  window.setTimeout(() => {
-                    document
-                      .getElementById('phao-hoa')
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }, 60);
+                  window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
                 className="mt-8 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
               >
-                Bắn pháo hoa nè →
+                Xem lại album của Phương nè
               </button>
             </>
           )}
@@ -306,100 +260,9 @@ export default function App() {
             >
               Xem thiệp chúc mừng năm mới nè →
             </button>
-            <p className="mt-3 text-sm text-amber-100/75">
-              Lướt xuống còn pháo hoa với phong thư nữa đó
-            </p>
           </section>
         )}
 
-        {/* ===== Cảnh 2: Pháo hoa (chạm vào trời để bắn) ===== */}
-        {stage === 'main' && (
-          <section id="phao-hoa" className="relative mt-16 scroll-mt-6 -mx-4 overflow-hidden text-center sm:mx-0 sm:rounded-[2rem]">
-            <div className="relative min-h-[70dvh] bg-gradient-to-b from-[#1a0510] via-red-950 to-[#2a0a12]">
-              <Fireworks auto={isNewYear} still={reducedMotion} />
-              <div className="pointer-events-none relative z-10 px-4 pt-14">
-                <IconRow />
-                <h2 className="font-display text-glow-gold mt-5 text-4xl font-bold sm:text-6xl">
-                  {isNewYear ? 'Chúc mừng năm mới, Thu Phương!' : 'Bầu trời pháo hoa'}
-                </h2>
-                <p className="mx-auto mt-4 max-w-md text-amber-100/90">
-                  Chạm vào bầu trời để bắn pháo hoa.{' '}
-                  {isNewYear
-                    ? 'Năm mới rồi, chúc Phương một năm thật rực rỡ!'
-                    : 'Giao thừa pháo sẽ tự nổ, giờ tập bắn trước nè.'}
-                </p>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* ===== Cảnh 3: Phong thư + nút Ôm cái nào ===== */}
-        {stage === 'main' && (
-          <section className="mt-16 text-center">
-            <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
-              <Icon name="mail" className="h-9 w-9 text-amber-300" />
-              Một phong thư nhỏ
-            </h2>
-
-            {!letterOpened ? (
-              <button
-                onClick={() => setLetterOpened(true)}
-                aria-label="Mở phong thư"
-                className="group mx-auto mt-10 block"
-              >
-                <span className="relative flex h-52 w-80 max-w-[85vw] items-center justify-center rounded-2xl border-2 border-amber-300/70 bg-gradient-to-br from-red-700 to-red-900 shadow-2xl transition group-hover:scale-[1.03]">
-                  <span className="flex h-20 w-20 items-center justify-center rounded-full bg-amber-400 text-4xl font-bold text-red-800 shadow-lg">
-                    福
-                  </span>
-                </span>
-                <span className="mt-4 block font-semibold text-amber-200">
-                  Bấm để mở thư nè Phương
-                </span>
-              </button>
-            ) : (
-              <article className="polaroid-paper mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
-                <p className="font-bold">Gửi Phương,</p>
-                <p className="mt-3">
-                  Năm mới tới rồi. Tớ không giỏi nói mấy câu sến súa, nên tớ code hẳn một
-                  cái web Tết này thay lời chúc — dân marketing kiêm lập trình nó vậy đó.
-                </p>
-                <p className="mt-3">
-                  Chúc Phương năm 2027 học kế toán thật nhẹ nhàng, sổ cái cuộc đời lúc nào
-                  cũng dư niềm vui, nhận lì xì mỏi tay và cười nhiều hơn chu môi. Cảm ơn
-                  Phương vì đã là một người bạn rất đặc biệt trong năm qua.
-                </p>
-                <p className="mt-3">
-                  Không cần đáp lại gì đâu. Phương vui là tớ vui rồi. Chúc mừng năm mới!
-                </p>
-                <p className="mt-4 text-right font-semibold">— người bạn hay trêu Phương</p>
-              </article>
-            )}
-
-            <div className="relative mt-10 inline-block">
-              {flyingHearts.map((id, i) => (
-                <span
-                  key={id}
-                  className="tet-heart-pop pointer-events-none absolute -top-2"
-                  style={{ left: `${18 + i * 9}%` }}
-                >
-                  <HeartIcon />
-                </span>
-              ))}
-              <button
-                onClick={hug}
-                className="flex items-center gap-2.5 rounded-full bg-gradient-to-r from-rose-500 to-red-600 px-8 py-4 text-lg font-bold text-white shadow-xl"
-              >
-                <Icon name="heart" className="h-6 w-6" />
-                Ôm cái nào
-              </button>
-              {hugCount > 0 && (
-                <p className="mt-3 font-semibold text-rose-200">
-                  Đã ôm online {hugCount} lần. Ôm thật thì để dành dịp khác nha
-                </p>
-              )}
-            </div>
-          </section>
-        )}
       </main>
       )}
 
