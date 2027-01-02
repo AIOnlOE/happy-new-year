@@ -88,6 +88,8 @@
         if (sessionStorage.getItem('tet-gate-opened') === '1') { gate.remove(); return; }
         function openGate() {
           sessionStorage.setItem('tet-gate-opened', '1');
+          var album = document.getElementById('album-phuong');
+          if (album) album.scrollIntoView({ behavior: 'auto', block: 'start' });
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.remove(); return; }
           gate.classList.add('open');
           gate.style.pointerEvents = 'none';
