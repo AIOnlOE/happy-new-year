@@ -187,17 +187,28 @@ export default function App() {
             </button>
           ) : (
             <>
-              {/* LỜI NHẮN CHÍNH THỨC: Khuong viết sau, sửa nội dung trong thẻ article này. */}
+              {/* Lời nhắn chúc Tết: giọng Gen Z, meme kế toán + marketing + vibe code. */}
               <article className="polaroid-paper tet-letter-reveal mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
                 <p className="font-bold">Gửi Phương,</p>
                 <p className="mt-3">
-                  Chúc mừng năm mới 2027! Đây là bức thư tớ viết tạm, nội dung chính thức
-                  tớ sẽ nghĩ kỹ rồi sửa sau. Trước mắt cứ chúc Phương một năm thật vui,
-                  thật khoẻ, học kế toán nhẹ nhàng và nhận lì xì mỏi tay.
+                  Chúc mừng năm mới 2027! Tớ định lì xì Phương một bao thật dày, nhưng
+                  kiểm tra lại sổ cái thì tài khoản “tình cảm” đang dư, còn tài khoản
+                  “tiền mặt” thì… đang chờ kiểm toán. Nên tớ vibe code hẳn cái web này
+                  thay lì xì, prompt một câu, bug mười chỗ, deploy lên là chúc luôn.
+                  Lãi ròng là nụ cười của Phương, không khấu hao được đâu.
                 </p>
                 <p className="mt-3">
-                  Cảm ơn Phương vì đã mở tới đây. Còn nhiều thứ hay ho ở phía sau nữa,
-                  bấm tiếp để xem nhé.
+                  Năm mới chúc Phương: bảng cân đối cuộc đời lúc nào cũng cân, nợ buồn
+                  thì xoá sổ, có vui thì ghi tăng không giới hạn. Deadline báo cáo thì
+                  né Phương ra, Excel đừng tự nhảy số, thầy cô chấm bài thì tay mềm
+                  như bún. Reach của Phương trong tim mọi người thì viral organic,
+                  không cần chạy ads, KPI xinh đẹp vượt target mỗi ngày.
+                </p>
+                <p className="mt-3">
+                  Còn lì xì thì yên tâm, tớ đã chuyển khoản bằng niềm tin rồi, Phương
+                  cứ kiểm tra số dư trong mơ là thấy. Bịp chút thôi, chứ chúc thật nè:
+                  2027 của Phương phải rực rỡ, khoẻ, vui và cười nhiều hơn chu môi.
+                  Cảm ơn Phương đã đập cổng, xem hết album và mở tới tấm thiệp này.
                 </p>
                 <p className="mt-4 text-right font-semibold">— người bạn hay trêu Phương</p>
               </article>
