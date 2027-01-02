@@ -225,18 +225,18 @@ export default function App() {
                     Công sức này quy đổi ra lì xì cũng phải 500k, Phương ghi nhận
                     doanh thu hộ toai nha.
                   </p>
-                  <p className="mt-2">Chúc Phương năm mới nè:</p>
+                  <p className="mt-2">Chúc cô nương năm mới nè:</p>
                   <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
                   <p>— Deadline báo cáo tự né, Excel không tự nhảy số, thầy cô chấm bài tay mềm như bún.</p>
                   <p>— Reach viral organic, không tốn tiền ads, KPI xinh đẹp vượt target, đăng story nào cháy story đó.</p>
                   <p className="mt-2">
                     Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
-                    nào là nhân phẩm kế toán của Phương quyết. Rút xong mình ghi nợ sổ
+                    nào là nhân phẩm kế toán của cô nương quyết. Rút xong tui ghi nợ sổ
                     cái, Tết gặp nhau thanh toán. Cấm bùng kèo, bùng là tui đăng bài
                     bóc phốt, reach đảm bảo cao.
                   </p>
                   <p className="mt-2">
-                    Bịp vậy thôi, chúc thật nè: 2027 Phương phải khoẻ, vui, cười
+                    Bịp vậy thôi, chúc thật nè: 2027 cô nương phải khoẻ, vui, cười
                     nhiều hơn chu môi, và luôn có người nhớ sinh nhật 24/04. Ví dụ
                     như toai nè.
                   </p>
@@ -269,11 +269,11 @@ export default function App() {
             nhân phẩm check
           </span>
           <h2 className="font-display mt-4 text-4xl sm:text-6xl">
-            Rút phong bao lì xì nè Puw
+            Rút phong bao lì xì nè cô nương
           </h2>
           <p className="mx-auto mt-3 max-w-md text-amber-100/90">
             {lixiPhase === 'reveal'
-              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa mình đóng hết lại đó.'
+              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa toai đóng hết lại đó.'
               : lixiPhase === 'closed'
                 ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
                 : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
