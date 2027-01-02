@@ -8,6 +8,7 @@
 // Trang Tết dành cho Puw.
 // Bố cục: cổng xuân (index.html) -> album ảnh của Puw -> trang chính cuộn dọc.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { MONEY_IMAGES } from './data/moneyImages';
 import { Chibi, Decor, IconRow } from './components/decor';
 import { Icon, TetIcon } from './components/icons';
 import { Fireworks } from './components/widgets';
@@ -310,9 +311,12 @@ export default function App() {
                     ['--ix' as string]: note.ix,
                   }}
                 >
-                  <small>NGÂN HÀNG NHÀ NƯỚC VIỆT NAM</small>
-                  <b>{note.amount}.000</b>
-                  <small>{note.amount === 10 ? 'MƯỜI NGHÌN ĐỒNG' : note.amount === 20 ? 'HAI MƯƠI NGHÌN ĐỒNG' : note.amount === 50 ? 'NĂM MƯƠI NGHÌN ĐỒNG' : note.amount === 100 ? 'MỘT TRĂM NGHÌN ĐỒNG' : 'HAI TRĂM NGHÌN ĐỒNG'}</small>
+                  <img
+                    src={MONEY_IMAGES[note.amount]}
+                    alt={`Tờ ${note.amount}.000 đồng`}
+                    className="h-full w-full object-cover"
+                    draggable={false}
+                  />
                 </span>
               ))}
             </div>
