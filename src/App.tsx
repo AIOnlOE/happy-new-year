@@ -244,10 +244,17 @@ export default function App() {
                 <p className="mt-4 text-right font-semibold">— người bạn hay trêu Phương</p>
               </article>
               <button
-                onClick={() => setStage('main')}
+                onClick={() => {
+                  setStage('main');
+                  window.setTimeout(() => {
+                    document
+                      .getElementById('phao-hoa')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 60);
+                }}
                 className="mt-8 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
               >
-                Vào trang chính nè
+                Bắn pháo hoa nè →
               </button>
             </>
           )}
@@ -287,6 +294,21 @@ export default function App() {
                 </button>
               ))}
             </div>
+            {/* Nút chuyển tiếp: xem xong album thì sang thiệp chúc mừng năm mới */}
+            <button
+              onClick={() => {
+                setLetterPhase('flying');
+                setLetterOpened(false);
+                setStage('letter');
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              }}
+              className="mt-12 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-9 py-4 text-lg font-bold text-white shadow-xl transition hover:scale-[1.03]"
+            >
+              Xem thiệp chúc mừng năm mới nè →
+            </button>
+            <p className="mt-3 text-sm text-amber-100/75">
+              Lướt xuống còn pháo hoa với phong thư nữa đó
+            </p>
           </section>
         )}
 
