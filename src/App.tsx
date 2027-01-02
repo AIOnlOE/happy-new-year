@@ -28,7 +28,7 @@ export default function App() {
   const [letterPhase, setLetterPhase] = useState<'flying' | 'opening' | 'open'>('flying');
   // Rút phong bao lì xì: hiện hết mệnh giá -> đóng/xáo trộn -> Puw chọn 1 bao.
   const [lixiAmounts, setLixiAmounts] = useState<number[]>([10, 20, 50, 100, 200]);
-  const [lixiPhase, setLixiPhase] = useState<'reveal' | 'closed' | 'picked'>('reveal');
+  const [lixiPhase, setLixiPhase] = useState<'flying' | 'insert' | 'shuffle' | 'closed' | 'picked'>('flying');
   const [lixiPicked, setLixiPicked] = useState(-1);
   const [lixiRound, setLixiRound] = useState(0);
   // Nhạc nền đang phát hay đang tắt.
@@ -77,20 +77,23 @@ export default function App() {
 
 
 
-  // Vào trang rút lì xì: hiện hết mệnh giá vài giây rồi đóng lại, xáo trộn vị trí.
+  // Vào trang rút lì xì: tờ tiền bay quanh -> chui vào từng phong bao ->
+  // xáo trộn cực nhanh không nhìn kịp -> cô nương chọn 1 bao.
   useEffect(() => {
     if (stage !== 'lixi') return;
-    setLixiPhase('reveal');
+    setLixiPhase('flying');
     setLixiPicked(-1);
     setLixiAmounts([10, 20, 50, 100, 200]);
-    const timer = window.setTimeout(
-      () => {
+    const step = reducedMotion ? 350 : 1;
+    const timers = [
+      window.setTimeout(() => setLixiPhase('insert'), 2400 * step),
+      window.setTimeout(() => {
         setLixiAmounts((amounts) => [...amounts].sort(() => Math.random() - 0.5));
-        setLixiPhase('closed');
-      },
-      reducedMotion ? 1200 : 3000,
-    );
-    return () => window.clearTimeout(timer);
+        setLixiPhase('shuffle');
+      }, 4100 * step),
+      window.setTimeout(() => setLixiPhase('closed'), 5800 * step),
+    ];
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [stage, lixiRound, reducedMotion]);
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
@@ -268,15 +271,48 @@ export default function App() {
             Rút phong bao lì xì nè cô nương
           </h2>
           <p className="mx-auto mt-3 max-w-md text-amber-100/90">
-            {lixiPhase === 'reveal'
-              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa toai đóng hết lại đó.'
-              : lixiPhase === 'closed'
-                ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
-                : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
+            {lixiPhase === 'flying'
+              ? 'Tiền đang bay nè cô nương, nhìn cho kỹ mệnh giá đi.'
+              : lixiPhase === 'insert'
+                ? 'Từng tờ chui vào từng phong bao rồi đó.'
+                : lixiPhase === 'shuffle'
+                  ? 'Xáo trộn nè, nhanh vậy ai mà nhìn kịp.'
+                  : lixiPhase === 'closed'
+                    ? 'Xong rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
+                    : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
           </p>
-          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
+          {(lixiPhase === 'flying' || lixiPhase === 'insert') && (
+            <div className="pointer-events-none absolute inset-0 z-30" aria-hidden="true">
+              {[
+                { amount: 10, bg: '#b7a642', fg: '#3d3410', x1: '-34vw', y1: '-24vh', r1: '-24deg', x2: '26vw', y2: '-30vh', r2: '18deg', x3: '-18vw', y3: '16vh', r3: '-10deg', ix: '-300px' },
+                { amount: 20, bg: '#4a7fb5', fg: '#0e2c47', x1: '32vw', y1: '-20vh', r1: '22deg', x2: '-30vw', y2: '10vh', r2: '-20deg', x3: '20vw', y3: '22vh', r3: '12deg', ix: '-150px' },
+                { amount: 50, bg: '#c46a9a', fg: '#4a1030', x1: '-28vw', y1: '20vh', r1: '16deg', x2: '30vw', y2: '-26vh', r2: '-16deg', x3: '0vw', y3: '-32vh', r3: '8deg', ix: '0px' },
+                { amount: 100, bg: '#5d9b6a', fg: '#123d20', x1: '30vw', y1: '18vh', r1: '-18deg', x2: '-26vw', y2: '-28vh', r2: '24deg', x3: '24vw', y3: '-8vh', r3: '-12deg', ix: '150px' },
+                { amount: 200, bg: '#c96a3b', fg: '#4a1e08', x1: '0vw', y1: '-32vh', r1: '14deg', x2: '-34vw', y2: '14vh', r2: '-22deg', x3: '30vw', y3: '20vh', r3: '16deg', ix: '0px' },
+              ].map((note, i) => (
+                <span
+                  key={note.amount}
+                  className={`banknote ${lixiPhase === 'flying' ? 'note-flying' : 'note-inserting'}`}
+                  style={{
+                    background: note.bg,
+                    color: note.fg,
+                    animationDelay: `${i * 0.16}s`,
+                    ['--x1' as string]: note.x1, ['--y1' as string]: note.y1, ['--r1' as string]: note.r1,
+                    ['--x2' as string]: note.x2, ['--y2' as string]: note.y2, ['--r2' as string]: note.r2,
+                    ['--x3' as string]: note.x3, ['--y3' as string]: note.y3, ['--r3' as string]: note.r3,
+                    ['--ix' as string]: note.ix,
+                  }}
+                >
+                  <small>NGÂN HÀNG NHÀ NƯỚC VIỆT NAM</small>
+                  <b>{note.amount}.000</b>
+                  <small>{note.amount === 10 ? 'MƯỜI NGHÌN ĐỒNG' : note.amount === 20 ? 'HAI MƯƠI NGHÌN ĐỒNG' : note.amount === 50 ? 'NĂM MƯƠI NGHÌN ĐỒNG' : note.amount === 100 ? 'MỘT TRĂM NGHÌN ĐỒNG' : 'HAI TRĂM NGHÌN ĐỒNG'}</small>
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="relative mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
             {lixiAmounts.map((amount, index) => {
-              const faceUp = lixiPhase === 'reveal' || (lixiPhase === 'picked' && index === lixiPicked);
+              const faceUp = lixiPhase === 'insert' || (lixiPhase === 'picked' && index === lixiPicked);
               return (
                 <button
                   key={index}
@@ -285,11 +321,13 @@ export default function App() {
                     setLixiPicked(index);
                     setLixiPhase('picked');
                   }}
-                  aria-label={faceUp ? `Phong bao ${amount}k` : `Phong bao số ${index + 1}`}
-                  className="group hard-shadow relative h-44 w-32 shrink-0 rounded-lg border-2 border-[#2c0a10] bg-[#b91c1c] transition enabled:hover:-translate-y-2 disabled:cursor-default sm:h-52 sm:w-36"
+                  aria-label={faceUp ? `Phong bao ${amount}k` : 'Phong bao lì xì'}
+                  className={`group hard-shadow relative h-44 w-32 shrink-0 rounded-lg border-2 border-[#2c0a10] bg-[#b91c1c] transition enabled:hover:-translate-y-2 disabled:cursor-default sm:h-52 sm:w-36 ${lixiPhase === 'shuffle' ? 'lixi-shuffling' : ''}`}
                   style={{
                     transform: `rotate(${(index - 2) * 3}deg)`,
                     opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.45 : 1,
+                    animationDelay: `${index * 0.07}s`,
+                    ['--sx' as string]: `${(index % 2 === 0 ? 1 : -1) * (90 + index * 28)}px`,
                   }}
                 >
                   <span className="absolute inset-x-3 top-3 rounded-b-[2rem] border-b-2 border-amber-300/60 pb-2 text-center text-xs font-semibold tracking-widest text-amber-200">
@@ -309,8 +347,8 @@ export default function App() {
                       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
                         福
                       </span>
-                      <span className="text-sm font-semibold text-amber-100/90">
-                        Bao số {index + 1}
+                      <span className="font-hand text-2xl font-semibold text-amber-100/90">
+                        chọn toai nè
                       </span>
                     </span>
                   )}

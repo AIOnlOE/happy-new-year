@@ -244,3 +244,38 @@
   box-shadow: 0 12px 24px rgba(0,0,0,0.4);
   animation: tet-que-stick-out 0.75s cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
+
+/* ===== Rút lì xì: tờ tiền bay quanh, chui vào phong bao, xáo trộn cực nhanh ===== */
+.banknote {
+  position: absolute; left: 50%; top: 46%; width: 150px; height: 68px; margin: -34px 0 0 -75px;
+  border: 2px solid rgba(44,10,16,0.65); border-radius: 6px; z-index: 30; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 5px 6px 0 rgba(0,0,0,0.35); overflow: hidden;
+}
+.banknote::before { content: ''; position: absolute; inset: 4px; border: 1.5px dashed rgba(255,255,255,0.55); border-radius: 4px; }
+.banknote b { font-size: 21px; line-height: 1; letter-spacing: .02em; }
+.banknote small { font-size: 7.5px; letter-spacing: .18em; font-weight: 700; opacity: .85; }
+@keyframes note-fly {
+  0% { transform: translate(0,0) rotate(0deg) scale(.7); opacity: 0; }
+  12% { opacity: 1; }
+  30% { transform: translate(var(--x1), var(--y1)) rotate(var(--r1)) scale(1); }
+  55% { transform: translate(var(--x2), var(--y2)) rotate(var(--r2)) scale(1.05); }
+  80% { transform: translate(var(--x3), var(--y3)) rotate(var(--r3)) scale(1); opacity: 1; }
+  100% { transform: translate(0,-10px) rotate(0deg) scale(.85); opacity: 1; }
+}
+.note-flying { animation: note-fly 2.4s ease-in-out both; }
+@keyframes note-insert {
+  0% { transform: translate(var(--ix), -190px) rotate(-6deg) scale(1); opacity: 1; }
+  70% { transform: translate(var(--ix), -30px) rotate(2deg) scale(.92); opacity: 1; }
+  100% { transform: translate(var(--ix), 46px) rotate(0deg) scale(.55); opacity: 0; }
+}
+.note-inserting { animation: note-insert 1.5s ease-in both; }
+@keyframes lixi-shuffle-fast {
+  0% { transform: translate(0,0) rotate(-4deg); }
+  20% { transform: translate(var(--sx), -26px) rotate(7deg); }
+  40% { transform: translate(calc(var(--sx) * -0.7), 18px) rotate(-8deg); }
+  60% { transform: translate(var(--sx), 8px) rotate(5deg); }
+  80% { transform: translate(calc(var(--sx) * -1), -14px) rotate(-6deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+.lixi-shuffling { animation: lixi-shuffle-fast .32s linear infinite; filter: blur(1.2px); }
