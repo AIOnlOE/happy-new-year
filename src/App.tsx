@@ -292,11 +292,11 @@ export default function App() {
           {(lixiPhase === 'flying' || lixiPhase === 'insert') && (
             <div className="pointer-events-none absolute inset-0 z-30" aria-hidden="true">
               {[
-                { amount: 10, bg: '#b7a642', fg: '#3d3410', x1: '-34vw', y1: '-24vh', r1: '-24deg', x2: '26vw', y2: '-30vh', r2: '18deg', x3: '-18vw', y3: '16vh', r3: '-10deg', ix: '-300px' },
-                { amount: 20, bg: '#4a7fb5', fg: '#0e2c47', x1: '32vw', y1: '-20vh', r1: '22deg', x2: '-30vw', y2: '10vh', r2: '-20deg', x3: '20vw', y3: '22vh', r3: '12deg', ix: '-150px' },
-                { amount: 50, bg: '#c46a9a', fg: '#4a1030', x1: '-28vw', y1: '20vh', r1: '16deg', x2: '30vw', y2: '-26vh', r2: '-16deg', x3: '0vw', y3: '-32vh', r3: '8deg', ix: '0px' },
-                { amount: 100, bg: '#5d9b6a', fg: '#123d20', x1: '30vw', y1: '18vh', r1: '-18deg', x2: '-26vw', y2: '-28vh', r2: '24deg', x3: '24vw', y3: '-8vh', r3: '-12deg', ix: '150px' },
-                { amount: 200, bg: '#c96a3b', fg: '#4a1e08', x1: '0vw', y1: '-32vh', r1: '14deg', x2: '-34vw', y2: '14vh', r2: '-22deg', x3: '30vw', y3: '20vh', r3: '16deg', ix: '0px' },
+                { amount: 10, bg: '#b7a642', fg: '#3d3410', x1: '-34vw', y1: '-24vh', r1: '-24deg', x2: '26vw', y2: '-30vh', r2: '18deg', x3: '-18vw', y3: '16vh', r3: '-10deg', ix: '-252px', iy: '10px' },
+                { amount: 20, bg: '#4a7fb5', fg: '#0e2c47', x1: '32vw', y1: '-20vh', r1: '22deg', x2: '-30vw', y2: '10vh', r2: '-20deg', x3: '20vw', y3: '22vh', r3: '12deg', ix: '-84px', iy: '10px' },
+                { amount: 50, bg: '#c46a9a', fg: '#4a1030', x1: '-28vw', y1: '20vh', r1: '16deg', x2: '30vw', y2: '-26vh', r2: '-16deg', x3: '0vw', y3: '-32vh', r3: '8deg', ix: '84px', iy: '10px' },
+                { amount: 100, bg: '#5d9b6a', fg: '#123d20', x1: '30vw', y1: '18vh', r1: '-18deg', x2: '-26vw', y2: '-28vh', r2: '24deg', x3: '24vw', y3: '-8vh', r3: '-12deg', ix: '252px', iy: '10px' },
+                { amount: 200, bg: '#c96a3b', fg: '#4a1e08', x1: '0vw', y1: '-32vh', r1: '14deg', x2: '-34vw', y2: '14vh', r2: '-22deg', x3: '30vw', y3: '20vh', r3: '16deg', ix: '0px', iy: '240px' },
               ].map((note, i) => (
                 <span
                   key={note.amount}
@@ -308,7 +308,7 @@ export default function App() {
                     ['--x1' as string]: note.x1, ['--y1' as string]: note.y1, ['--r1' as string]: note.r1,
                     ['--x2' as string]: note.x2, ['--y2' as string]: note.y2, ['--r2' as string]: note.r2,
                     ['--x3' as string]: note.x3, ['--y3' as string]: note.y3, ['--r3' as string]: note.r3,
-                    ['--ix' as string]: note.ix,
+                    ['--ix' as string]: note.ix, ['--iy' as string]: note.iy,
                   }}
                 >
                   <img
@@ -343,7 +343,7 @@ export default function App() {
                     transform: `rotate(${(index - 2) * 3}deg)${lixiPhase === 'picked' && index === lixiPicked ? ' scale(1.28)' : ''}`,
                     opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.75 : 1,
                     animationDelay: `${index * 0.07}s`,
-                    ['--sx' as string]: `${(index % 2 === 0 ? 1 : -1) * (90 + index * 28)}px`,
+                    ['--sx' as string]: `${index === 4 ? -168 : index % 2 === 0 ? 168 : -168}px`,
                   }}
                 >
                   <span className="absolute inset-x-3 top-3 rounded-b-[2rem] border-b-2 border-amber-300/60 pb-2 text-center text-xs font-semibold tracking-widest text-amber-200">

@@ -256,29 +256,29 @@
 .banknote b { font-size: 21px; line-height: 1; letter-spacing: .02em; }
 .banknote small { font-size: 7.5px; letter-spacing: .18em; font-weight: 700; opacity: .85; }
 @keyframes note-fly {
-  0% { transform: translate(0,0) rotate(0deg) scale(.7); opacity: 0; }
-  12% { opacity: 1; }
-  30% { transform: translate(var(--x1), var(--y1)) rotate(var(--r1)) scale(1); }
-  55% { transform: translate(var(--x2), var(--y2)) rotate(var(--r2)) scale(1.05); }
-  80% { transform: translate(var(--x3), var(--y3)) rotate(var(--r3)) scale(1); opacity: 1; }
-  100% { transform: translate(0,-10px) rotate(0deg) scale(.85); opacity: 1; }
+  0% { transform: translate(0,30px) rotate(0deg) rotateX(70deg) scale(.6); opacity: 0; }
+  14% { opacity: 1; }
+  32% { transform: translate(var(--x1), var(--y1)) rotate(var(--r1)) rotateX(-24deg) scale(1); }
+  52% { transform: translate(calc((var(--x1) + var(--x2)) / 2), calc(var(--y2) - 6vh)) rotate(0deg) rotateX(38deg) scale(1.06); }
+  70% { transform: translate(var(--x2), var(--y2)) rotate(var(--r2)) rotateX(-18deg) scale(1); }
+  88% { transform: translate(var(--x3), var(--y3)) rotate(var(--r3)) rotateX(20deg) scale(.95); opacity: 1; }
+  100% { transform: translate(var(--ix), -190px) rotate(0deg) rotateX(0deg) scale(.9); opacity: 1; }
 }
-.note-flying { animation: note-fly 2.4s ease-in-out both; }
+.note-flying { animation: note-fly 2.4s cubic-bezier(.45,.05,.35,1) both; }
 @keyframes note-insert {
-  0% { transform: translate(var(--ix), -190px) rotate(-6deg) scale(1); opacity: 1; }
-  70% { transform: translate(var(--ix), -30px) rotate(2deg) scale(.92); opacity: 1; }
-  100% { transform: translate(var(--ix), 46px) rotate(0deg) scale(.55); opacity: 0; }
+  0% { transform: translate(var(--ix), -190px) rotate(-5deg) scale(.9); opacity: 1; }
+  55% { transform: translate(var(--ix), calc(var(--iy) - 90px)) rotate(2deg) scale(.88); opacity: 1; }
+  100% { transform: translate(var(--ix), var(--iy)) rotate(0deg) scale(.5); opacity: 0; }
 }
 .note-inserting { animation: note-insert 1.5s ease-in both; }
 @keyframes lixi-shuffle-fast {
-  0% { transform: translate(0,0) rotate(-4deg); }
-  20% { transform: translate(var(--sx), -26px) rotate(7deg); }
-  40% { transform: translate(calc(var(--sx) * -0.7), 18px) rotate(-8deg); }
-  60% { transform: translate(var(--sx), 8px) rotate(5deg); }
-  80% { transform: translate(calc(var(--sx) * -1), -14px) rotate(-6deg); }
-  100% { transform: translate(0,0) rotate(0deg); }
+  0% { transform: translate(0,0) rotate(-3deg) scale(.96); }
+  25% { transform: translate(calc(var(--sx) * .55), -44px) rotate(6deg) scale(1.02); }
+  50% { transform: translate(var(--sx), 0) rotate(-5deg) scale(.96); }
+  75% { transform: translate(calc(var(--sx) * .45), 34px) rotate(5deg) scale(1.02); }
+  100% { transform: translate(0,0) rotate(-3deg) scale(.96); }
 }
-.lixi-shuffling { animation: lixi-shuffle-fast .32s linear infinite; filter: blur(1.2px); }
+.lixi-shuffling { animation: lixi-shuffle-fast .42s cubic-bezier(.4,.1,.4,.9) infinite; filter: blur(.8px); }
 @keyframes lixi-pop { 0% { transform: scale(.6) rotate(-4deg); opacity: 0; } 60% { transform: scale(1.06) rotate(1.5deg); opacity: 1; } 100% { transform: scale(1) rotate(-1deg); opacity: 1; } }
 .lixi-pop { animation: lixi-pop .45s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes lixi-open-all { 0% { transform: rotateY(90deg) scale(.9); } 100% { transform: rotateY(0) scale(1); } }
