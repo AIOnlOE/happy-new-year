@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chibi, Decor, IconRow } from './components/decor';
 import { HeartIcon, Icon, TetIcon } from './components/icons';
-import { Fireworks, QueDauNam } from './components/widgets';
+import { Fireworks } from './components/widgets';
 import { NEW_YEAR_AT, PHOTOS } from './data/content';
 
 // Bật chế độ demo bằng ?demo=true ở cuối link (chỉ để Khuong xem trước).
@@ -24,36 +24,6 @@ function useNow(stepMs = 1000): number {
     return () => window.clearInterval(id);
   }, [stepMs]);
   return now;
-}
-
-// Thêm số 0 phía trước cho đồng hồ: 5 -> 05.
-const pad2 = (value: number) => String(Math.max(0, value)).padStart(2, '0');
-
-interface TimeParts {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-// Tách mili-giây còn lại thành ngày/giờ/phút/giây để hiển thị.
-function splitDuration(ms: number): TimeParts {
-  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-  return {
-    days: Math.floor(totalSeconds / 86400),
-    hours: Math.floor(totalSeconds / 3600) % 24,
-    minutes: Math.floor(totalSeconds / 60) % 60,
-    seconds: totalSeconds % 60,
-  };
-}
-
-/** Mốc sinh nhật 24/04 gần nhất theo giờ Việt Nam. */
-function nextBirthdayAt(now: number): number {
-  const yearInVietnam = new Date(now + 7 * 3600_000).getUTCFullYear();
-  // 00:00 ngày 24/04 giờ VN = 17:00 ngày 23/04 UTC.
-  let target = Date.UTC(yearInVietnam, 3, 23, 17, 0, 0);
-  if (target <= now) target = Date.UTC(yearInVietnam + 1, 3, 23, 17, 0, 0);
-  return target;
 }
 
 // ===== Component chính: giữ toàn bộ trạng thái của trang =====
@@ -84,18 +54,6 @@ export default function App() {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     [],
   );
-
-  // Cổng xuân chưa mở thì cuộn sẵn tới album phía sau cổng,
-  // để đập cổng một cái là thấy album của Phương ngay.
-  useEffect(() => {
-    if (sessionStorage.getItem('tet-gate-opened') === '1') return;
-    const timer = window.setTimeout(() => {
-      document
-        .getElementById('album-phuong')
-        ?.scrollIntoView({ behavior: 'auto', block: 'start' });
-    }, 350);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   // Pháo hoa bắn khoảng 7 giây thì tấm thiệp tự bay ra.
   useEffect(() => {
@@ -131,8 +89,6 @@ export default function App() {
   }, [loggedIn, stage, letterOpened, reducedMotion]);
 
   const isNewYear = now >= NEW_YEAR_AT || demoNewYear;
-  const countdown = splitDuration(NEW_YEAR_AT - now);
-  const birthday = splitDuration(nextBirthdayAt(now) - now);
 
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
@@ -300,91 +256,9 @@ export default function App() {
 
       {loggedIn && stage === 'main' && (
       <main className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-24 pt-8 sm:px-8">
-        {/* ===== Cảnh 1: Trang chủ ===== */}
+        {/* ===== Cảnh 1: Album ảnh của Phương (4 ảnh thật, cổng mở là từng tấm đập vào, bấm để xem lớn) ===== */}
         {stage === 'main' && (
-          <section className="text-center">
-            <IconRow />
-            <h1 className="font-display text-glow-gold mt-6 text-4xl font-bold leading-tight sm:text-6xl">
-              Gửi Thu Phương
-              <br />
-              <span className="text-amber-300">cô kế toán có một chút đặc biệt</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-amber-100/90 sm:text-lg">
-              Tết này tớ gói ghém một góc nhỏ online: có bánh chưng, đèn lồng, pháo hoa,
-              sổ cái năm mới và một bao lì xì lời chúc. Không cần đáp lại gì đâu, Phương
-              cứ bấm chơi cho vui là được rồi.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button
-                onClick={() => document.getElementById('dem-nguoc')?.scrollIntoView({ behavior: 'smooth' })}
-                className="flex items-center gap-2 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-7 py-3.5 font-bold text-white shadow-lg"
-              >
-                <Icon name="clock" />
-                Xem đếm ngược
-              </button>
-              <button
-                onClick={() => document.getElementById('phao-hoa')?.scrollIntoView({ behavior: 'smooth' })}
-                className="flex items-center gap-2 rounded-full border border-amber-300/60 bg-red-900/60 px-7 py-3.5 font-bold"
-              >
-                <Icon name="sparkle" />
-                Bắn pháo hoa luôn
-              </button>
-            </div>
-            {/* Quẻ đầu năm: lắc ống quẻ nhận lời chúc (thay sổ cái/terminal cũ) */}
-            <div className="mt-10">
-              <QueDauNam />
-            </div>
-          </section>
-        )}
-
-        {/* ===== Cảnh 2: Đếm ngược giao thừa + sinh nhật 24/04 ===== */}
-        {stage === 'main' && (
-          <section id="dem-nguoc" className="mt-16 scroll-mt-6 text-center">
-            <IconRow />
-            <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
-              {isNewYear ? 'Chúc mừng năm mới 2027!' : 'Đếm ngược tới giao thừa'}
-            </h2>
-            <p className="mt-3 text-amber-100/85">00:00 · 01/01/2027 · giờ Việt Nam</p>
-
-            {!isNewYear && (
-              <div className="mx-auto mt-8 grid max-w-lg grid-cols-4 gap-2 sm:gap-3">
-                {(
-                  [
-                    [countdown.days, 'ngày'],
-                    [countdown.hours, 'giờ'],
-                    [countdown.minutes, 'phút'],
-                    [countdown.seconds, 'giây'],
-                  ] as [number, string][]
-                ).map(([value, label]) => (
-                  <div key={label} className="glass-panel rounded-2xl py-4">
-                    <p className="text-3xl font-extrabold tabular-nums text-amber-300 sm:text-4xl">
-                      {pad2(value)}
-                    </p>
-                    <p className="mt-1 text-xs uppercase tracking-wider text-amber-100/70">
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="glass-panel mx-auto mt-8 max-w-lg rounded-3xl p-5">
-              <p className="flex flex-wrap items-center justify-center gap-2 text-lg font-bold text-rose-200">
-                <Icon name="cake" className="h-6 w-6 text-rose-300" />
-                Còn {birthday.days} ngày {pad2(birthday.hours)}:{pad2(birthday.minutes)}:
-                {pad2(birthday.seconds)} nữa là sinh nhật Phương (24/04)
-              </p>
-              <p className="mt-1 text-sm text-amber-100/80">
-                Tớ nhớ ngày này kỹ lắm, yên tâm.
-              </p>
-            </div>
-
-          </section>
-        )}
-
-        {/* ===== Cảnh 3: Ảnh xinh (4 ảnh thật, bấm để xem lớn) ===== */}
-        {stage === 'main' && (
-          <section id="album-phuong" className="mt-16 scroll-mt-6 text-center">
+          <section id="album-phuong" className="mt-4 text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
               <Icon name="image" className="h-9 w-9 text-amber-300" />
               Ảnh xinh của Phương
@@ -416,7 +290,7 @@ export default function App() {
           </section>
         )}
 
-        {/* ===== Cảnh 4: Pháo hoa (chạm vào trời để bắn) ===== */}
+        {/* ===== Cảnh 2: Pháo hoa (chạm vào trời để bắn) ===== */}
         {stage === 'main' && (
           <section id="phao-hoa" className="relative mt-16 scroll-mt-6 -mx-4 overflow-hidden text-center sm:mx-0 sm:rounded-[2rem]">
             <div className="relative min-h-[70dvh] bg-gradient-to-b from-[#1a0510] via-red-950 to-[#2a0a12]">
@@ -437,7 +311,7 @@ export default function App() {
           </section>
         )}
 
-        {/* ===== Cảnh 5: Phong thư + nút Ôm cái nào ===== */}
+        {/* ===== Cảnh 3: Phong thư + nút Ôm cái nào ===== */}
         {stage === 'main' && (
           <section className="mt-16 text-center">
             <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">

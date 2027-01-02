@@ -99,8 +99,6 @@
         function openGate() {
           sessionStorage.setItem('tet-gate-opened', '1');
           document.body.classList.add('gate-opened');
-          var album = document.getElementById('album-phuong');
-          if (album) album.scrollIntoView({ behavior: 'auto', block: 'start' });
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.remove(); return; }
           gate.classList.add('open');
           gate.style.pointerEvents = 'none';
