@@ -229,7 +229,7 @@ export default function App() {
                   <p className="mt-2">Chúc cô nương năm mới nè:</p>
                   <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
                   <p>— Deadline báo cáo tự né, Excel không tự nhảy số, thầy cô chấm bài tay mềm như bún.</p>
-                  <p>— Reach viral organic, không tốn tiền ads, KPI xinh đẹp vượt target, đăng story nào cháy story đó.</p>
+                  <p>— Dân digital marketing như toai chúc kiểu code nè: content của cô nương deploy phát nào viral phát đó, reach tăng vèo vèo không cần chạy ads, conversion toàn ra đơn, còn buồn phiền thì báo lỗi 404 — không tìm thấy.</p>
                   <p className="mt-2">
                     Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
                     nào là nhân phẩm kế toán của cô nương quyết. Rút xong tui ghi nợ sổ
