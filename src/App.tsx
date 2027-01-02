@@ -265,10 +265,10 @@ export default function App() {
       {/* ===== Màn rút phong bao lì xì: hiện hết mệnh giá, đóng lại, Puw chọn ===== */}
       {loggedIn && stage === 'lixi' && (
         <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-8 text-center sm:px-8">
-          <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold uppercase tracking-wide">
+          <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold tracking-wide">
             nhân phẩm check
           </span>
-          <h2 className="font-display mt-4 text-4xl uppercase sm:text-6xl">
+          <h2 className="font-display mt-4 text-4xl sm:text-6xl">
             Rút phong bao lì xì nè Puw
           </h2>
           <p className="mx-auto mt-3 max-w-md text-amber-100/90">
@@ -349,10 +349,10 @@ export default function App() {
         {/* ===== Cảnh 1: Album ảnh của Puw (4 ảnh thật, cổng mở là từng tấm đập vào, bấm để xem lớn) ===== */}
         {stage === 'main' && (
           <section id="album-phuong" className="mt-4 text-center">
-            <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold uppercase tracking-wide">
+            <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold tracking-wide">
               album của Puw · 4 tấm
             </span>
-            <h2 className="font-display mt-4 text-4xl uppercase sm:text-6xl">
+            <h2 className="font-display mt-4 text-4xl sm:text-6xl">
               Ảnh xinh của Puw
             </h2>
             <p className="font-hand mt-2 text-2xl text-amber-200">
