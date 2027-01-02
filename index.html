@@ -67,6 +67,16 @@
       @keyframes hint-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
       @media (max-width:640px){.gate-branch{width:58vw}.gate-drum{width:58vw;top:44%}.knocker{top:45%;width:70px}.knocker .ring{width:46px;height:46px;border-width:6px}.knocker .tassel{height:62px}.gate-door-left .knocker{left:38%}.gate-door-right .knocker{left:62%}.gate-hill{height:112px}.gate-hint{bottom:4%}}
       @media (prefers-reduced-motion:reduce){.gate-door,.gate-center{transition:none}.knocker .ring,.gate-hint span{animation:none}}
+      /* Cổng mở ra: từng tấm ảnh album đập vào màn hình lần lượt */
+      body.gate-opened #album-phuong h2,body.gate-opened #album-phuong>p{animation:album-title-in .7s ease .35s both}
+      body.gate-opened #album-phuong .grid>button{animation:photo-slam .55s cubic-bezier(.2,1.4,.3,1) both}
+      body.gate-opened #album-phuong .grid>button:nth-child(1){animation-delay:.55s}
+      body.gate-opened #album-phuong .grid>button:nth-child(2){animation-delay:.95s}
+      body.gate-opened #album-phuong .grid>button:nth-child(3){animation-delay:1.35s}
+      body.gate-opened #album-phuong .grid>button:nth-child(4){animation-delay:1.75s}
+      @keyframes photo-slam{0%{opacity:0;scale:2.6;filter:blur(6px)}55%{opacity:1;scale:.93;filter:blur(0)}75%{scale:1.04}100%{opacity:1;scale:1}}
+      @keyframes album-title-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){body.gate-opened #album-phuong h2,body.gate-opened #album-phuong>p,body.gate-opened #album-phuong .grid>button{animation:none}}
     </style>
   </head>
   <body class='bg-[#2a0a12] text-amber-50 antialiased'>
@@ -88,6 +98,7 @@
         if (sessionStorage.getItem('tet-gate-opened') === '1') { gate.remove(); return; }
         function openGate() {
           sessionStorage.setItem('tet-gate-opened', '1');
+          document.body.classList.add('gate-opened');
           var album = document.getElementById('album-phuong');
           if (album) album.scrollIntoView({ behavior: 'auto', block: 'start' });
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.remove(); return; }
