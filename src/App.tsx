@@ -17,7 +17,7 @@ import { PHOTOS } from './data/content';
 export default function App() {
   // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
   // Luồng một trang: pháo hoa -> phong thư -> trang chính cuộn dọc.
-  const [stage, setStage] = useState<'fireworks' | 'letter' | 'main'>('main');
+  const [stage, setStage] = useState<'fireworks' | 'letter' | 'main' | 'lixi'>('main');
   // Không còn màn nhập PIN: mở cổng xuân là vào thẳng album của Phương.
   const [loggedIn] = useState(true);
   // Ảnh đang xem lớn; -1 nghĩa là đang đóng khung xem ảnh.
@@ -26,6 +26,11 @@ export default function App() {
   const [letterOpened, setLetterOpened] = useState(false);
   // Giai đoạn tấm thiệp: bay ra -> nắp thư tự mở -> hiện lời nhắn.
   const [letterPhase, setLetterPhase] = useState<'flying' | 'opening' | 'open'>('flying');
+  // Rút phong bao lì xì: hiện hết mệnh giá -> đóng/xáo trộn -> Phương chọn 1 bao.
+  const [lixiAmounts, setLixiAmounts] = useState<number[]>([10, 20, 50, 100, 200]);
+  const [lixiPhase, setLixiPhase] = useState<'reveal' | 'closed' | 'picked'>('reveal');
+  const [lixiPicked, setLixiPicked] = useState(-1);
+  const [lixiRound, setLixiRound] = useState(0);
   // Nhạc nền đang phát hay đang tắt.
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicMissing, setMusicMissing] = useState(false);
@@ -71,6 +76,22 @@ export default function App() {
   }, [loggedIn, stage, letterOpened, reducedMotion]);
 
 
+
+  // Vào trang rút lì xì: hiện hết mệnh giá vài giây rồi đóng lại, xáo trộn vị trí.
+  useEffect(() => {
+    if (stage !== 'lixi') return;
+    setLixiPhase('reveal');
+    setLixiPicked(-1);
+    setLixiAmounts([10, 20, 50, 100, 200]);
+    const timer = window.setTimeout(
+      () => {
+        setLixiAmounts((amounts) => [...amounts].sort(() => Math.random() - 0.5));
+        setLixiPhase('closed');
+      },
+      reducedMotion ? 1200 : 3000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [stage, lixiRound, reducedMotion]);
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
   const toggleMusic = useCallback(async () => {
@@ -191,11 +212,11 @@ export default function App() {
               <article className="polaroid-paper tet-letter-reveal mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
                 <p className="font-bold">Gửi Phương,</p>
                 <p className="mt-3">
-                  Chúc mừng năm mới 2027! Tớ định lì xì Phương một bao thật dày, nhưng
-                  kiểm tra lại sổ cái thì tài khoản “tình cảm” đang dư, còn tài khoản
-                  “tiền mặt” thì… đang chờ kiểm toán. Nên tớ vibe code hẳn cái web này
-                  thay lì xì, prompt một câu, bug mười chỗ, deploy lên là chúc luôn.
-                  Lãi ròng là nụ cười của Phương, không khấu hao được đâu.
+                  Chúc mừng năm mới 2027! Lì xì năm nay tớ không phát tay đâu, lát nữa
+                  Phương tự rút phong bao ở phần sau, rút trúng bao nhiêu là do nhân
+                  phẩm kế toán của Phương quyết định. Tớ vibe code hẳn cái web này,
+                  prompt một câu, bug mười chỗ, deploy lên là chúc luôn. Lãi ròng là
+                  nụ cười của Phương, không khấu hao được đâu.
                 </p>
                 <p className="mt-3">
                   Năm mới chúc Phương: bảng cân đối cuộc đời lúc nào cũng cân, nợ buồn
@@ -205,8 +226,9 @@ export default function App() {
                   không cần chạy ads, KPI xinh đẹp vượt target mỗi ngày.
                 </p>
                 <p className="mt-3">
-                  Còn lì xì thì yên tâm, tớ đã chuyển khoản bằng niềm tin rồi, Phương
-                  cứ kiểm tra số dư trong mơ là thấy. Bịp chút thôi, chứ chúc thật nè:
+                  Rút được bao nhiêu thì tớ ghi nợ vào sổ cái, Tết gặp nhau thanh
+                  toán sau, cấm bùng kèo dưới mọi hình thức. Bịp chút thôi, chứ chúc
+                  thật nè:
                   2027 của Phương phải rực rỡ, khoẻ, vui và cười nhiều hơn chu môi.
                   Cảm ơn Phương đã đập cổng, xem hết album và mở tới tấm thiệp này.
                 </p>
@@ -214,14 +236,95 @@ export default function App() {
               </article>
               <button
                 onClick={() => {
-                  setStage('main');
+                  setLixiRound((round) => round + 1);
+                  setStage('lixi');
                   window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
                 className="mt-8 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
               >
-                Xem lại album của Phương nè
+                Rút phong bao lì xì nè →
               </button>
             </>
+          )}
+        </section>
+      )}
+
+      {/* ===== Màn rút phong bao lì xì: hiện hết mệnh giá, đóng lại, Phương chọn ===== */}
+      {loggedIn && stage === 'lixi' && (
+        <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-8 text-center sm:px-8">
+          <IconRow />
+          <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
+            Rút phong bao lì xì nè Phương
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-amber-100/90">
+            {lixiPhase === 'reveal'
+              ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa tớ đóng hết lại đó.'
+              : lixiPhase === 'closed'
+                ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Phương tới đâu, chọn một bao đi.'
+                : `Phương rút trúng ${lixiAmounts[lixiPicked]}k! Tớ ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
+          </p>
+          <div className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
+            {lixiAmounts.map((amount, index) => {
+              const faceUp = lixiPhase === 'reveal' || (lixiPhase === 'picked' && index === lixiPicked);
+              return (
+                <button
+                  key={index}
+                  disabled={lixiPhase !== 'closed'}
+                  onClick={() => {
+                    setLixiPicked(index);
+                    setLixiPhase('picked');
+                  }}
+                  aria-label={faceUp ? `Phong bao ${amount}k` : `Phong bao số ${index + 1}`}
+                  className="group relative h-44 w-32 shrink-0 rounded-2xl border-2 border-amber-300/80 bg-gradient-to-b from-red-600 via-red-700 to-red-900 shadow-2xl transition enabled:hover:-translate-y-2 enabled:hover:scale-[1.04] disabled:cursor-default sm:h-52 sm:w-36"
+                  style={{
+                    transform: `rotate(${(index - 2) * 3}deg)`,
+                    opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.45 : 1,
+                  }}
+                >
+                  <span className="absolute inset-x-3 top-3 rounded-b-[2rem] border-b-2 border-amber-300/60 pb-2 text-center text-xs font-semibold tracking-widest text-amber-200">
+                    LÌ XÌ
+                  </span>
+                  {faceUp ? (
+                    <span className="flex h-full flex-col items-center justify-center gap-1 px-2">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
+                        福
+                      </span>
+                      <span className="font-display text-3xl font-bold text-amber-200">
+                        {amount}k
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="flex h-full flex-col items-center justify-center gap-2 px-2">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
+                        福
+                      </span>
+                      <span className="text-sm font-semibold text-amber-100/90">
+                        Bao số {index + 1}
+                      </span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {lixiPhase === 'picked' && (
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <button
+                onClick={() => setLixiRound((round) => round + 1)}
+                className="rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+              >
+                Rút lại nè, chưa phục
+              </button>
+              <button
+                onClick={() => {
+                  setStage('main');
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }}
+                className="rounded-full border border-amber-300/60 bg-red-900/60 px-8 py-3.5 font-bold"
+              >
+                Xem lại album của Phương
+              </button>
+            </div>
           )}
         </section>
       )}
