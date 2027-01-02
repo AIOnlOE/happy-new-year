@@ -30,6 +30,7 @@ export default function App() {
   const [lixiAmounts, setLixiAmounts] = useState<number[]>([10, 20, 50, 100, 200]);
   const [lixiPhase, setLixiPhase] = useState<'flying' | 'insert' | 'shuffle' | 'closed' | 'picked'>('flying');
   const [lixiPicked, setLixiPicked] = useState(-1);
+  const [lixiPopup, setLixiPopup] = useState(false);
   const [lixiRound, setLixiRound] = useState(0);
   // Nhạc nền đang phát hay đang tắt.
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -83,6 +84,7 @@ export default function App() {
     if (stage !== 'lixi') return;
     setLixiPhase('flying');
     setLixiPicked(-1);
+    setLixiPopup(false);
     setLixiAmounts([10, 20, 50, 100, 200]);
     const step = reducedMotion ? 350 : 1;
     const timers = [
@@ -95,6 +97,11 @@ export default function App() {
     ];
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [stage, lixiRound, reducedMotion]);
+  useEffect(() => {
+    if (lixiPhase !== 'picked') return;
+    const timer = window.setTimeout(() => setLixiPopup(true), reducedMotion ? 200 : 1100);
+    return () => window.clearTimeout(timer);
+  }, [lixiPhase, reducedMotion]);
 
   // Bấm nút nhạc: đang phát thì dừng, đang dừng thì phát.
   const toggleMusic = useCallback(async () => {
@@ -279,7 +286,7 @@ export default function App() {
                   ? 'Xáo trộn nè, nhanh vậy ai mà nhìn kịp.'
                   : lixiPhase === 'closed'
                     ? 'Xong rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
-                    : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
+                    : 'Puw rút trúng 10k! Toai ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.'}
           </p>
           {(lixiPhase === 'flying' || lixiPhase === 'insert') && (
             <div className="pointer-events-none absolute inset-0 z-30" aria-hidden="true">
@@ -312,20 +319,25 @@ export default function App() {
           )}
           <div className="relative mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
             {lixiAmounts.map((amount, index) => {
-              const faceUp = lixiPhase === 'insert' || (lixiPhase === 'picked' && index === lixiPicked);
+              const faceUp = lixiPhase === 'insert' || lixiPhase === 'picked';
               return (
                 <button
                   key={index}
                   disabled={lixiPhase !== 'closed'}
                   onClick={() => {
+                    // Chọn bao nào cũng ra 10k, các bao còn lại mở hết cho đỡ tiếc.
+                    const others = [20, 50, 100, 200].sort(() => Math.random() - 0.5);
+                    setLixiAmounts(
+                      lixiAmounts.map((_, i) => (i === index ? 10 : others.pop() ?? 20)),
+                    );
                     setLixiPicked(index);
                     setLixiPhase('picked');
                   }}
                   aria-label={faceUp ? `Phong bao ${amount}k` : 'Phong bao lì xì'}
-                  className={`group hard-shadow relative h-44 w-32 shrink-0 rounded-lg border-2 border-[#2c0a10] bg-[#b91c1c] transition enabled:hover:-translate-y-2 disabled:cursor-default sm:h-52 sm:w-36 ${lixiPhase === 'shuffle' ? 'lixi-shuffling' : ''}`}
+                  className={`group hard-shadow relative h-44 w-32 shrink-0 rounded-lg border-2 border-[#2c0a10] bg-[#b91c1c] transition enabled:hover:-translate-y-2 disabled:cursor-default sm:h-52 sm:w-36 ${lixiPhase === 'shuffle' ? 'lixi-shuffling' : ''} ${lixiPhase === 'picked' ? 'lixi-opened' : ''} ${lixiPhase === 'picked' && index === lixiPicked ? 'z-20 ring-4 ring-amber-300' : ''}`}
                   style={{
-                    transform: `rotate(${(index - 2) * 3}deg)`,
-                    opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.45 : 1,
+                    transform: `rotate(${(index - 2) * 3}deg)${lixiPhase === 'picked' && index === lixiPicked ? ' scale(1.28)' : ''}`,
+                    opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.75 : 1,
                     animationDelay: `${index * 0.07}s`,
                     ['--sx' as string]: `${(index % 2 === 0 ? 1 : -1) * (90 + index * 28)}px`,
                   }}
@@ -356,6 +368,39 @@ export default function App() {
               );
             })}
           </div>
+          {lixiPhase === 'picked' && lixiPopup && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
+              <div className="lixi-pop relative w-full max-w-sm rounded-lg border-2 border-[#2c0a10] bg-[#fff8ea] px-6 py-7 text-center text-[#57101a] shadow-[8px_8px_0_rgba(0,0,0,0.4)]">
+                <span className="tape" aria-hidden="true" />
+                <p className="font-hand text-3xl font-bold">10k nè cô nương</p>
+                <p className="mt-3 text-[15px] leading-relaxed">
+                  Chụp màn hình này lại rồi gửi toai làm bằng chứng nha. Không
+                  chụp là toai giả vờ quên, sổ cái cũng không ghi đâu đó.
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed">
+                  Mấy bao kia mở hết rồi đó, nhìn cho đỡ tiếc thôi chứ không
+                  đổi được đâu. Nhân phẩm kế toán của Puw, toai xin phép không
+                  bình luận thêm.
+                </p>
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setLixiRound((round) => round + 1)}
+                    className="btn-tet rounded-lg px-5 py-2.5 font-bold"
+                  >
+                    Rút lại nè, chưa phục
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLixiPopup(false)}
+                    className="btn-tet rounded-lg px-5 py-2.5 font-bold"
+                  >
+                    Để toai ngắm thêm
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
           {lixiPhase === 'picked' && (
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <button
