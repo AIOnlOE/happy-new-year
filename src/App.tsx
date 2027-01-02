@@ -211,8 +211,8 @@ export default function App() {
               {/* Lời nhắn chúc Tết: giọng Gen Z, meme kế toán + marketing + vibe code. */}
               <article className="letter-paper tet-letter-reveal relative mx-auto mt-8 max-w-xl rounded-md p-6 pt-8 text-left shadow-2xl sm:p-9">
                 <span className="tape" aria-hidden="true" />
-                <div className="font-hand text-[26px] font-semibold leading-[34px] sm:text-[30px] sm:leading-[38px]">
-                  <p className="font-bold">Gửi Phương,</p>
+                <div className="text-[17px] font-medium leading-8 sm:text-lg sm:leading-9">
+                  <p className="font-hand text-4xl font-bold">Gửi Phương,</p>
                   <p className="mt-2">Ê, chúc mừng năm mới 2027 nha.</p>
                   <p className="mt-2">
                     Tớ tính lì xì tiền mặt cho sang, mà mở sổ cái ra kiểm tra thì
@@ -220,10 +220,10 @@ export default function App() {
                     chờ kiểm toán xác nhận.
                   </p>
                   <p className="mt-2">
-                    Nên thôi, tớ vibe code cái web này. Prompt đúng một câu, AI trả
-                    về mười cái bug, tớ sửa tới 2 giờ sáng mới deploy được. Công sức
-                    này quy đổi ra lì xì cũng phải 500k, Phương ghi nhận doanh thu
-                    hộ tớ nha.
+                    Nên thôi, toai tự code cái web này tặng Phương luôn. Gõ code thì
+                    ít, ngồi sửa bug thì nhiều, deploy lên được là mừng muốn xỉu.
+                    Công sức này quy đổi ra lì xì cũng phải 500k, Phương ghi nhận
+                    doanh thu hộ toai nha.
                   </p>
                   <p className="mt-2">Chúc Phương năm mới nè:</p>
                   <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
@@ -240,7 +240,7 @@ export default function App() {
                     nhiều hơn chu môi, và luôn có người nhớ sinh nhật 24/04. Ví dụ
                     như tớ.
                   </p>
-                  <p className="mt-3 text-right font-bold">
+                  <p className="font-hand mt-4 text-right text-3xl font-bold leading-tight">
                     — người bạn hay trêu Phương,
                     <br />
                     kiêm kế toán trưởng của lòng Phương
