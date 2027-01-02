@@ -95,9 +95,7 @@
       (function () {
         var gate = document.getElementById('tet-gate');
         if (!gate) return;
-        if (sessionStorage.getItem('tet-gate-opened') === '1') { gate.remove(); return; }
         function openGate() {
-          sessionStorage.setItem('tet-gate-opened', '1');
           document.body.classList.add('gate-opened');
           if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { gate.remove(); return; }
           gate.classList.add('open');
