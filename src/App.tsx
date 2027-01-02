@@ -5,8 +5,8 @@
 // - Đăng nhập: src/components/Login.tsx. Lì xì/sổ cái/terminal/pháo hoa:
 //   src/components/widgets.tsx. Trang trí/chibi: src/components/decor.tsx.
 // ============================================================
-// Trang Tết dành cho Thu Phương.
-// Bố cục: cổng xuân (index.html) -> album ảnh của Phương -> trang chính cuộn dọc.
+// Trang Tết dành cho Puw.
+// Bố cục: cổng xuân (index.html) -> album ảnh của Puw -> trang chính cuộn dọc.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chibi, Decor, IconRow } from './components/decor';
 import { Icon, TetIcon } from './components/icons';
@@ -18,7 +18,7 @@ export default function App() {
   // Cảnh đang xem: home (trang chủ) / count / photos / fire / letter.
   // Luồng một trang: pháo hoa -> phong thư -> trang chính cuộn dọc.
   const [stage, setStage] = useState<'fireworks' | 'letter' | 'main' | 'lixi'>('main');
-  // Không còn màn nhập PIN: mở cổng xuân là vào thẳng album của Phương.
+  // Không còn màn nhập PIN: mở cổng xuân là vào thẳng album của Puw.
   const [loggedIn] = useState(true);
   // Ảnh đang xem lớn; -1 nghĩa là đang đóng khung xem ảnh.
   const [lightboxIndex, setLightboxIndex] = useState(-1);
@@ -26,7 +26,7 @@ export default function App() {
   const [letterOpened, setLetterOpened] = useState(false);
   // Giai đoạn tấm thiệp: bay ra -> nắp thư tự mở -> hiện lời nhắn.
   const [letterPhase, setLetterPhase] = useState<'flying' | 'opening' | 'open'>('flying');
-  // Rút phong bao lì xì: hiện hết mệnh giá -> đóng/xáo trộn -> Phương chọn 1 bao.
+  // Rút phong bao lì xì: hiện hết mệnh giá -> đóng/xáo trộn -> Puw chọn 1 bao.
   const [lixiAmounts, setLixiAmounts] = useState<number[]>([10, 20, 50, 100, 200]);
   const [lixiPhase, setLixiPhase] = useState<'reveal' | 'closed' | 'picked'>('reveal');
   const [lixiPicked, setLixiPicked] = useState(-1);
@@ -128,7 +128,7 @@ export default function App() {
       <header className="relative z-20 flex items-center justify-between px-4 pt-4 sm:px-8">
         <p className="flex items-center gap-2 font-bold text-amber-200">
           <TetIcon name="lantern" className="h-10 w-10" />
-          Tết này có Thu Phương
+          Tết này có Puw
         </p>
         <button
           onClick={toggleMusic}
@@ -153,10 +153,10 @@ export default function App() {
               <div className="pointer-events-none relative z-10 px-4 pt-14 text-center">
                 <IconRow />
                 <h2 className="font-display text-glow-gold mt-5 text-4xl font-bold sm:text-6xl">
-                  Chúc mừng năm mới, Thu Phương!
+                  Chúc mừng năm mới, Puw!
                 </h2>
                 <p className="mx-auto mt-4 max-w-md text-amber-100/90">
-                  Pháo hoa này bắn riêng cho Phương đó. Chạm vào bầu trời để bắn thêm, chờ một chút sẽ có tấm thiệp bay ra nè.
+                  Pháo hoa này bắn riêng cho Puw đó. Chạm vào bầu trời để bắn thêm, chờ một chút sẽ có tấm thiệp bay ra nè.
                 </p>
               </div>
               <div className="absolute inset-x-0 bottom-6 z-10 text-center">
@@ -165,7 +165,7 @@ export default function App() {
                     setLetterPhase('flying');
                     setStage('letter');
                   }}
-                  className="rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+                  className="btn-tet rounded-xl bg-amber-400 px-8 py-3.5 font-extrabold text-[#57101a]"
                 >
                   Xem tấm thiệp bay ra nè
                 </button>
@@ -209,30 +209,43 @@ export default function App() {
           ) : (
             <>
               {/* Lời nhắn chúc Tết: giọng Gen Z, meme kế toán + marketing + vibe code. */}
-              <article className="polaroid-paper tet-letter-reveal mx-auto mt-8 max-w-xl rounded-2xl p-6 text-left leading-relaxed shadow-2xl sm:p-8">
-                <p className="font-bold">Gửi Phương,</p>
-                <p className="mt-3">
-                  Chúc mừng năm mới 2027! Lì xì năm nay tớ không phát tay đâu, lát nữa
-                  Phương tự rút phong bao ở phần sau, rút trúng bao nhiêu là do nhân
-                  phẩm kế toán của Phương quyết định. Tớ vibe code hẳn cái web này,
-                  prompt một câu, bug mười chỗ, deploy lên là chúc luôn. Lãi ròng là
-                  nụ cười của Phương, không khấu hao được đâu.
-                </p>
-                <p className="mt-3">
-                  Năm mới chúc Phương: bảng cân đối cuộc đời lúc nào cũng cân, nợ buồn
-                  thì xoá sổ, có vui thì ghi tăng không giới hạn. Deadline báo cáo thì
-                  né Phương ra, Excel đừng tự nhảy số, thầy cô chấm bài thì tay mềm
-                  như bún. Reach của Phương trong tim mọi người thì viral organic,
-                  không cần chạy ads, KPI xinh đẹp vượt target mỗi ngày.
-                </p>
-                <p className="mt-3">
-                  Rút được bao nhiêu thì tớ ghi nợ vào sổ cái, Tết gặp nhau thanh
-                  toán sau, cấm bùng kèo dưới mọi hình thức. Bịp chút thôi, chứ chúc
-                  thật nè:
-                  2027 của Phương phải rực rỡ, khoẻ, vui và cười nhiều hơn chu môi.
-                  Cảm ơn Phương đã đập cổng, xem hết album và mở tới tấm thiệp này.
-                </p>
-                <p className="mt-4 text-right font-semibold">— người bạn hay trêu Phương</p>
+              <article className="letter-paper tet-letter-reveal relative mx-auto mt-8 max-w-xl rounded-md p-6 pt-8 text-left shadow-2xl sm:p-9">
+                <span className="tape" aria-hidden="true" />
+                <div className="font-hand text-[26px] font-semibold leading-[34px] sm:text-[30px] sm:leading-[38px]">
+                  <p className="font-bold">Gửi Phương,</p>
+                  <p className="mt-2">Ê, chúc mừng năm mới 2027 nha.</p>
+                  <p className="mt-2">
+                    Tớ tính lì xì tiền mặt cho sang, mà mở sổ cái ra kiểm tra thì
+                    thấy: tài khoản tình cảm dư dả, tài khoản tiền mặt đang… âm nhẹ,
+                    chờ kiểm toán xác nhận.
+                  </p>
+                  <p className="mt-2">
+                    Nên thôi, tớ vibe code cái web này. Prompt đúng một câu, AI trả
+                    về mười cái bug, tớ sửa tới 2 giờ sáng mới deploy được. Công sức
+                    này quy đổi ra lì xì cũng phải 500k, Phương ghi nhận doanh thu
+                    hộ tớ nha.
+                  </p>
+                  <p className="mt-2">Chúc Phương năm mới nè:</p>
+                  <p>— Bảng cân đối luôn cân, nợ buồn xoá sổ, niềm vui ghi Có không giới hạn.</p>
+                  <p>— Deadline báo cáo tự né, Excel không tự nhảy số, thầy cô chấm bài tay mềm như bún.</p>
+                  <p>— Reach viral organic, không tốn tiền ads, KPI xinh đẹp vượt target, đăng story nào cháy story đó.</p>
+                  <p className="mt-2">
+                    Lát nữa có màn rút phong bao lì xì, 10k tới 200k, rút trúng bao
+                    nào là nhân phẩm kế toán của Phương quyết. Rút xong tớ ghi nợ sổ
+                    cái, Tết gặp nhau thanh toán. Cấm bùng kèo, bùng là tớ đăng bài
+                    bóc phốt, reach đảm bảo cao.
+                  </p>
+                  <p className="mt-2">
+                    Bịp vậy thôi, chúc thật nè: 2027 Phương phải khoẻ, vui, cười
+                    nhiều hơn chu môi, và luôn có người nhớ sinh nhật 24/04. Ví dụ
+                    như tớ.
+                  </p>
+                  <p className="mt-3 text-right font-bold">
+                    — người bạn hay trêu Phương,
+                    <br />
+                    kiêm kế toán trưởng của lòng Phương
+                  </p>
+                </div>
               </article>
               <button
                 onClick={() => {
@@ -240,7 +253,7 @@ export default function App() {
                   setStage('lixi');
                   window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
-                className="mt-8 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+                className="btn-tet mt-8 rounded-xl bg-amber-400 px-8 py-3.5 font-extrabold text-[#57101a]"
               >
                 Rút phong bao lì xì nè →
               </button>
@@ -249,19 +262,21 @@ export default function App() {
         </section>
       )}
 
-      {/* ===== Màn rút phong bao lì xì: hiện hết mệnh giá, đóng lại, Phương chọn ===== */}
+      {/* ===== Màn rút phong bao lì xì: hiện hết mệnh giá, đóng lại, Puw chọn ===== */}
       {loggedIn && stage === 'lixi' && (
         <section className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-16 pt-8 text-center sm:px-8">
-          <IconRow />
-          <h2 className="font-display mt-6 text-3xl font-bold sm:text-5xl">
-            Rút phong bao lì xì nè Phương
+          <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold uppercase tracking-wide">
+            nhân phẩm check
+          </span>
+          <h2 className="font-display mt-4 text-4xl uppercase sm:text-6xl">
+            Rút phong bao lì xì nè Puw
           </h2>
           <p className="mx-auto mt-3 max-w-md text-amber-100/90">
             {lixiPhase === 'reveal'
               ? 'Nhìn kỹ nè: 10k, 20k, 50k, 100k, 200k. Ba giây nữa tớ đóng hết lại đó.'
               : lixiPhase === 'closed'
-                ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Phương tới đâu, chọn một bao đi.'
-                : `Phương rút trúng ${lixiAmounts[lixiPicked]}k! Tớ ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
+                ? 'Đóng rồi, xáo trộn rồi. Nhân phẩm kế toán của Puw tới đâu, chọn một bao đi.'
+                : `Puw rút trúng ${lixiAmounts[lixiPicked]}k! Tớ ghi nợ sổ cái rồi, Tết gặp nhau thanh toán, cấm bùng kèo.`}
           </p>
           <div className="mx-auto mt-10 flex max-w-2xl flex-wrap justify-center gap-4 sm:gap-6">
             {lixiAmounts.map((amount, index) => {
@@ -275,7 +290,7 @@ export default function App() {
                     setLixiPhase('picked');
                   }}
                   aria-label={faceUp ? `Phong bao ${amount}k` : `Phong bao số ${index + 1}`}
-                  className="group relative h-44 w-32 shrink-0 rounded-2xl border-2 border-amber-300/80 bg-gradient-to-b from-red-600 via-red-700 to-red-900 shadow-2xl transition enabled:hover:-translate-y-2 enabled:hover:scale-[1.04] disabled:cursor-default sm:h-52 sm:w-36"
+                  className="group hard-shadow relative h-44 w-32 shrink-0 rounded-lg border-2 border-[#2c0a10] bg-[#b91c1c] transition enabled:hover:-translate-y-2 disabled:cursor-default sm:h-52 sm:w-36"
                   style={{
                     transform: `rotate(${(index - 2) * 3}deg)`,
                     opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.45 : 1,
@@ -289,7 +304,7 @@ export default function App() {
                       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
                         福
                       </span>
-                      <span className="font-display text-3xl font-bold text-amber-200">
+                      <span className="font-hand text-4xl font-bold text-amber-200">
                         {amount}k
                       </span>
                     </span>
@@ -311,7 +326,7 @@ export default function App() {
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => setLixiRound((round) => round + 1)}
-                className="rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-8 py-3.5 font-bold text-white shadow-lg"
+                className="btn-tet rounded-xl bg-amber-400 px-8 py-3.5 font-extrabold text-[#57101a]"
               >
                 Rút lại nè, chưa phục
               </button>
@@ -320,9 +335,9 @@ export default function App() {
                   setStage('main');
                   window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
-                className="rounded-full border border-amber-300/60 bg-red-900/60 px-8 py-3.5 font-bold"
+                className="btn-tet rounded-xl bg-[#fff8ea] px-8 py-3.5 font-extrabold text-[#57101a]"
               >
-                Xem lại album của Phương
+                Xem lại album của Puw
               </button>
             </div>
           )}
@@ -331,31 +346,34 @@ export default function App() {
 
       {loggedIn && stage === 'main' && (
       <main className="relative z-20 mx-auto w-full max-w-4xl px-4 pb-24 pt-8 sm:px-8">
-        {/* ===== Cảnh 1: Album ảnh của Phương (4 ảnh thật, cổng mở là từng tấm đập vào, bấm để xem lớn) ===== */}
+        {/* ===== Cảnh 1: Album ảnh của Puw (4 ảnh thật, cổng mở là từng tấm đập vào, bấm để xem lớn) ===== */}
         {stage === 'main' && (
           <section id="album-phuong" className="mt-4 text-center">
-            <h2 className="font-display flex items-center justify-center gap-3 text-3xl font-bold sm:text-5xl">
-              <Icon name="image" className="h-9 w-9 text-amber-300" />
-              Ảnh xinh của Phương
+            <span className="sticker-label rounded-md px-3 py-1 text-sm font-bold uppercase tracking-wide">
+              album của Puw · 4 tấm
+            </span>
+            <h2 className="font-display mt-4 text-4xl uppercase sm:text-6xl">
+              Ảnh xinh của Puw
             </h2>
-            <p className="mt-3 text-amber-100/85">
-              Bốn tấm tớ thích nhất. Bấm vào ảnh để xem lớn nè.
+            <p className="font-hand mt-2 text-2xl text-amber-200">
+              bốn tấm tớ thích nhất, bấm vào ảnh để xem lớn nè
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6">
               {PHOTOS.map((photo, index) => (
                 <button
                   key={photo.src}
                   onClick={() => setLightboxIndex(index)}
-                  className="polaroid-paper rounded-lg p-2.5 pb-3 text-left shadow-2xl transition hover:scale-[1.03]"
+                  className="polaroid-paper hard-shadow relative rounded-sm border-2 border-[#2c0a10] p-2.5 pb-3 text-left transition hover:-translate-y-1"
                   style={{ transform: `rotate(${photo.tilt}deg)` }}
                 >
+                  <span className="tape" aria-hidden="true" />
                   <img
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
                     className="aspect-[3/4] w-full rounded object-cover"
                   />
-                  <span className="mt-2 flex items-center justify-center gap-1.5 text-center text-[13px] font-medium leading-snug sm:text-sm">
+                  <span className="font-hand mt-1 flex items-center justify-center gap-1.5 text-center text-[22px] font-semibold leading-tight">
                     <TetIcon name="dao" className="h-7 w-7" />
                     {photo.caption}
                   </span>
@@ -370,7 +388,7 @@ export default function App() {
                 setStage('letter');
                 window.scrollTo({ top: 0, behavior: 'auto' });
               }}
-              className="mt-12 rounded-full bg-gradient-to-r from-red-600 to-amber-500 px-9 py-4 text-lg font-bold text-white shadow-xl transition hover:scale-[1.03]"
+              className="btn-tet mt-12 rounded-xl bg-amber-400 px-9 py-4 text-lg font-extrabold text-[#57101a]"
             >
               Xem thiệp chúc mừng năm mới nè →
             </button>

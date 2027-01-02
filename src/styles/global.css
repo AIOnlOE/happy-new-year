@@ -20,24 +20,29 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background: radial-gradient(circle at 20% 0%, #7f1d1d 0%, #450a1a 42%, #2a0a12 100%);
+    background-color: #57101a; background-image: radial-gradient(rgba(255,216,140,0.07) 1.2px, transparent 1.3px); background-size: 22px 22px;
     overflow-x: clip;
   }
 }
 
 /* Font tiêu đề thư pháp/serif + hiệu ứng chữ phát sáng vàng/hồng. */
-.font-display { font-family: 'Playfair Display', Georgia, Cambria, 'Times New Roman', serif; }
+.font-display { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+.font-hand { font-family: 'Caveat', 'Be Vietnam Pro', cursive; }
 .text-glow-gold { text-shadow: 0 0 28px rgba(247,216,150,0.28), 0 2px 12px rgba(0,0,0,0.45); }
 .text-glow-pink { text-shadow: 0 0 26px rgba(245,172,201,0.28), 0 2px 10px rgba(0,0,0,0.45); }
 /* Thẻ kính mờ đỏ dùng cho đăng nhập, đếm ngược... */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(127,29,29,0.55) 0%, rgba(42,10,18,0.82) 100%);
-  border: 1px solid rgba(245,158,11,0.35);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: #6d1420; border: 2px solid #2c0a10; box-shadow: 6px 6px 0 rgba(0,0,0,0.35);
 }
 /* Giấy ảnh polaroid trắng kem cho gallery + phong thư. */
-.polaroid-paper { background: linear-gradient(175deg, #fcfaf5 0%, #f5efe3 100%); color: #2c2420; }
+.polaroid-paper { background: #fff8ea; color: #2c2420; }
+.tape { position: absolute; top: -12px; left: 50%; width: 92px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(247,216,150,0.75); border-left: 2px dashed rgba(120,80,20,0.35); border-right: 2px dashed rgba(120,80,20,0.35); z-index: 2; }
+.hard-shadow { box-shadow: 7px 7px 0 rgba(0,0,0,0.4); }
+.btn-tet { border: 2px solid #2c0a10; box-shadow: 5px 5px 0 rgba(0,0,0,0.45); transition: transform .15s ease, box-shadow .15s ease; }
+.btn-tet:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 rgba(0,0,0,0.45); }
+.btn-tet:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 rgba(0,0,0,0.45); }
+.letter-paper { background-color: #fff8ea; background-image: repeating-linear-gradient(transparent, transparent 33px, rgba(180,60,60,0.18) 34px); color: #33231c; border: 2px solid #2c0a10; box-shadow: 8px 8px 0 rgba(0,0,0,0.4); transform: rotate(-0.6deg); }
+.sticker-label { display: inline-block; background: #f7d896; color: #57101a; border: 2px solid #2c0a10; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); transform: rotate(-2deg); }
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #060916; }
 ::-webkit-scrollbar-thumb { background: rgba(247,216,150,0.22); border-radius: 9999px; }
