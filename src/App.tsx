@@ -355,12 +355,15 @@ export default function App() {
                   </span>
                   {faceUp ? (
                     <span className="flex h-full flex-col items-center justify-center gap-1 px-2">
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-3xl font-bold text-red-800 shadow-lg">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-400 text-2xl font-bold text-red-800 shadow-lg">
                         福
                       </span>
-                      <span className="font-hand text-4xl font-bold text-amber-200">
-                        {amount}k
-                      </span>
+                      <img
+                        src={MONEY_IMAGES[amount]}
+                        alt={`Tờ ${amount}.000 đồng`}
+                        className="w-28 rounded-sm border border-[#2c0a10]/50 shadow-md sm:w-32"
+                        draggable={false}
+                      />
                     </span>
                   ) : (
                     <span className="flex h-full flex-col items-center justify-center gap-2 px-2">
