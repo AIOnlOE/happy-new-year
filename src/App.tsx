@@ -232,9 +232,9 @@ export default function App() {
                   <p>— Năm mới của cô nương cứ chạy mượt như chương trình không lỗi: tiền vào tự cộng dồn, buồn phiền tự bị xoá khỏi hệ thống, còn deadline thì đứng ngoài chờ, không được phép chạy vào.</p>
                   <p className="mt-2">
                     Năm mới 2027, Thu Phương cứ rực rỡ như pháo hoa đêm giao thừa,
-                    học giỏi, cười nhiều hơn chu môi, và luôn có người nhớ sinh
-                    nhật 24/04 của Thu Phương. Ví dụ như toai, năm nào cũng nhớ,
-                    không cần nhắc.
+                    học giỏi, cười nhiều hơn chu môi. À mà sinh nhật Thu Phương
+                    ngày nào vậy, khai mau để toai ghi vào sổ cái, năm sau còn biết
+                    đường chúc cho đúng ngày, không chúc trễ đâu.
                   </p>
                   <p className="font-hand mt-4 text-right text-3xl font-bold leading-tight">
                     — người bạn hay trêu Phương,
