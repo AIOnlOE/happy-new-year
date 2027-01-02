@@ -342,8 +342,12 @@ export default function App() {
                   style={{
                     transform: `rotate(${(index - 2) * 3}deg)${lixiPhase === 'picked' && index === lixiPicked ? ' scale(1.28)' : ''}`,
                     opacity: lixiPhase === 'picked' && index !== lixiPicked ? 0.75 : 1,
-                    animationDelay: `${index * 0.07}s`,
-                    ['--sx' as string]: `${index === 4 ? -168 : index % 2 === 0 ? 168 : -168}px`,
+                    animationDelay: `${index * 0.045}s`,
+                    zIndex: lixiPhase === 'shuffle' ? 10 + index : undefined,
+                    ['--tilt' as string]: `${(index - 2) * 3}deg`,
+                    ['--gx' as string]: `${[252, 84, -84, -252, 0][index]}px`,
+                    ['--gy' as string]: `${index === 4 ? -125 : 115}px`,
+                    ['--split' as string]: `${index % 2 === 0 ? -95 : 95}px`,
                   }}
                 >
                   <span className="absolute inset-x-3 top-3 rounded-b-[2rem] border-b-2 border-amber-300/60 pb-2 text-center text-xs font-semibold tracking-widest text-amber-200">
